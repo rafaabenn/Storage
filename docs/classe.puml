@@ -1,0 +1,74 @@
+classDiagram
+
+class Sensor {
+    -int id
+    -string name
+    -string location
+    -string type
+    -double value
+    -int64_t timestamp
+    -bool active
+    +getId() int
+    +getName() string
+    +getValue() double
+    +setValue(double) void
+}
+
+class IStorage {
+    <<interface>>
+    +add(Sensor) void
+    +find(int) Sensor*
+    +remove(int) bool
+    +update(int, Sensor) bool
+    +getAll() vector
+    +clear() void
+    +getRange(int,int) vector
+    +filter(SensorFilter) vector
+    +getStats() StorageStats
+}
+
+class MapStorage {
+    -map~int,Sensor~ data
+}
+
+class HashStorage {
+    -unordered_map~int,Sensor~ data
+}
+
+class StorageManager {
+    -unique_ptr~IStorage~ storage
+    +addSensor(Sensor) void
+    +findSensor(int) Sensor*
+    +updateSensor(int,Sensor) bool
+    +removeSensor(int) bool
+    +switchStrategy() void
+}
+
+class StorageFactory {
+    +create(StorageType) unique_ptr
+}
+
+class InstrumentedStorage {
+    -unique_ptr~IStorage~ storage
+    -int operationCount
+    +getExecutionTime() double
+}
+
+class Benchmark {
+    +runInsertion() void
+    +runSearch() void
+    +runDeletion() void
+    +runTraversal() void
+    +runRangeSearch() void
+}
+
+IStorage <|.. MapStorage
+IStorage <|.. HashStorage
+IStorage <|.. InstrumentedStorage
+
+StorageManager o-- IStorage
+StorageFactory ..> IStorage : creates
+InstrumentedStorage o-- IStorage : wraps
+Benchmark ..> IStorage : measures
+MapStorage --> Sensor
+HashStorage --> Sensor
