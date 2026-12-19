@@ -2,6 +2,7 @@
 #define ISTORAGE_H
 
 #include "Sensor.h"
+#include "StorageStats.h"
 #include <vector>
 #include <optional>
 
@@ -30,6 +31,19 @@ public:
 
     // Vider le stockage
     virtual void clear() = 0;
+
+    // Filtres
+    virtual std::vector<Sensor> filterByType(
+        const std::string& type) const = 0;
+
+    virtual std::vector<Sensor> filterByStatus(
+        bool active) const = 0;
+
+    virtual std::vector<Sensor> filterByLocation(
+        const std::string& location) const = 0;
+
+    // Statistiques
+    virtual StorageStats getStatistics() const = 0;
 };
 
 #endif

@@ -30,6 +30,17 @@ public:
     std::vector<Sensor> getRange(int minId, int maxId) const override;
 
     void clear() override;
+    
+    std::vector<Sensor> filterByType(
+    const std::string& type) const override;
+
+    std::vector<Sensor> filterByStatus(
+        bool active) const override;
+
+    std::vector<Sensor> filterByLocation(
+        const std::string& location) const override;
+
+    StorageStats getStatistics() const override;
 };
 
 #endif

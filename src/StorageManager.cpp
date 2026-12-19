@@ -1,6 +1,8 @@
 #include "StorageManager.h"
 #include "StorageFactory.h"
 #include <stdexcept>
+#include "InstrumentedStorage.h"
+#include <iostream>
 
 StorageManager::StorageManager(StorageType type) {
     storage = StorageFactory::create(type);
@@ -38,17 +40,66 @@ void StorageManager::clear() {
 //changer de strategie sans perdre les donnees
 void StorageManager::changeStrategy(StorageType newType) {
 
-    // 1. Récupérer les données actuelles
     auto sensors = storage->getAll();
 
-    // 2. Créer le nouveau stockage
     auto newStorage = StorageFactory::create(newType);
 
-    // 3. Copier les données dans le nouveau stockage
     for (const auto& sensor : sensors) {
         newStorage->add(sensor);
     }
 
-    // 4. Remplacer l'ancien stockage
+    if (instrumentationEnabled) {
+        newStorage = std::make_unique<InstrumentedStorage>(
+            std::move(newStorage)
+        );
+    }
+
     storage = std::move(newStorage);
+}
+
+std::vector<Sensor> StorageManager::filterByType(
+    const std::string& type) const {
+
+    return storage->filterByType(type);
+}
+
+std::vector<Sensor> StorageManager::filterByStatus(
+    bool active) const {
+
+    return storage->filterByStatus(active);
+}
+
+std::vector<Sensor> StorageManager::filterByLocation(
+    const std::string& location) const {
+
+    return storage->filterByLocation(location);
+}
+
+StorageStats StorageManager::getStatistics() const {
+
+    return storage->getStatistics();
+}
+
+void StorageManager::enableInstrumentation() {
+    if (instrumentationEnabled) {
+        std::cout << "Instrumentation deja activee.\n";
+        return;
+    }
+
+    storage = std::make_unique<InstrumentedStorage>(std::move(storage));
+
+    instrumentationEnabled = true;
+
+    std::cout << "Instrumentation activee avec succes.\n";
+}
+
+void StorageManager::displayInstrumentationStatistics() const {
+    const auto* instrumented =
+        dynamic_cast<const InstrumentedStorage*>(storage.get());
+
+    if (instrumented) {
+        instrumented->displayStatistics();
+    } else {
+        std::cout << "Instrumentation non activee.\n";
+    }
 }

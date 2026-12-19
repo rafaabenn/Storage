@@ -79,3 +79,82 @@ void HashStorage::clear() {
 
     sensors.clear();
 }
+
+//filtrer par type
+std::vector<Sensor> HashStorage::filterByType(
+    const std::string& type) const {
+
+    std::vector<Sensor> result;
+
+    for (const auto& pair : sensors) {
+
+        if (pair.second.getType() == type) {
+            result.push_back(pair.second);
+        }
+    }
+
+    return result;
+}
+
+//filtrer par statut
+std::vector<Sensor> HashStorage::filterByStatus(
+    bool active) const {
+
+    std::vector<Sensor> result;
+
+    for (const auto& pair : sensors) {
+
+        if (pair.second.isActive() == active) {
+            result.push_back(pair.second);
+        }
+    }
+
+    return result;
+}
+
+//filtrer par localisation
+std::vector<Sensor> HashStorage::filterByLocation(
+    const std::string& location) const {
+
+    std::vector<Sensor> result;
+
+    for (const auto& pair : sensors) {
+
+        if (pair.second.getLocation() == location) {
+            result.push_back(pair.second);
+        }
+    }
+
+    return result;
+}
+
+//calculer les statistiques
+// on parcourt tous les capteurs, on compte les actifs et les inactifs, puis on additionne leurs valeurs pour calculer la moyenne.
+StorageStats HashStorage::getStatistics() const {
+
+    StorageStats stats;
+
+    double sum = 0.0;
+
+    for (const auto& pair : sensors) {
+
+        const Sensor& sensor = pair.second;
+
+        stats.totalSensors++;
+
+        if (sensor.isActive()) {
+            stats.activeSensors++;
+        }
+        else {
+            stats.inactiveSensors++;
+        }
+
+        sum += sensor.getValue();
+    }
+
+    if (stats.totalSensors > 0) {
+        stats.averageValue = sum / stats.totalSensors;
+    }
+
+    return stats;
+}
