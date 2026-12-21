@@ -193,7 +193,6 @@ Le choix de la stratégie doit donc dépendre des besoins de l'application. Il n
 
 Les mesures du Decorator montrent également l'importance de prendre en compte le coût de l'instrumentation lorsqu'on souhaite surveiller les performances d'un système.
 
-*Remarque : les temps présentés sont des moyennes expérimentales obtenues sur la machine utilisée pendant les tests. Ils peuvent varier selon l'environnement d'exécution.*
 
 ## État du projet
 

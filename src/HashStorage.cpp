@@ -1,5 +1,6 @@
 #include "HashStorage.h"
 #include <stdexcept>
+#include <algorithm>
 
 // Ajouter un capteur
 void HashStorage::add(const Sensor& sensor) {
@@ -47,7 +48,7 @@ bool HashStorage::remove(int id) {
     return sensors.erase(id) > 0;
 }
 
-// Récupérer tous les capteurs
+// Récupérer tous les capteurs dans l'ordre croissant des IDs
 std::vector<Sensor> HashStorage::getAll() const {
 
     std::vector<Sensor> result;
@@ -56,8 +57,15 @@ std::vector<Sensor> HashStorage::getAll() const {
         result.push_back(pair.second);
     }
 
+    // Trier les capteurs par ID croissant
+    std::sort(result.begin(), result.end(),
+        [](const Sensor& a, const Sensor& b) {
+            return a.getId() < b.getId();
+        });
+
     return result;
 }
+
 
 // Recherche par intervalle
 std::vector<Sensor> HashStorage::getRange(int minId, int maxId) const {
