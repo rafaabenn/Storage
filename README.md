@@ -43,7 +43,9 @@ SensorStorage/
 │   ├── StorageFactory.h
 │   ├── InstrumentedStorage.h
 │   ├── Benchmark.h
-│   └── StorageStats.h
+│   ├── SensorFileManager.h
+│   ├── StorageStats.h
+│   └── StorageTypes.h
 │
 ├── src/
 │   ├── Sensor.cpp
@@ -53,10 +55,23 @@ SensorStorage/
 │   ├── StorageFactory.cpp
 │   ├── InstrumentedStorage.cpp
 │   ├── Benchmark.cpp
+│   ├── SensorFileManager.cpp
 │   └── main.cpp
 │
 ├── tests/
+│   ├── tests.cpp            # T01 à T10
+│   ├── iterator_demo.cpp    # M04 : invalidation des itérateurs
+│   └── memory_demo.cpp      # M03 : shared_ptr / weak_ptr, RAII
 ├── docs/
+│   ├── classe.puml          # diagramme de classes UML (PlantUML)
+│   ├── conception.md        # responsabilités et justification des patterns
+│   └── iterateurs.md        # situations d'invalidation et corrections
+├── results/
+│   ├── benchmarks.txt       # sortie brute du benchmark (option 12)
+│   ├── benchmarks_summary.md
+│   └── graphs/              # graphiques SVG
+├── scripts/
+│   └── plot_benchmarks.py   # génère graphiques et tableaux
 ├── CMakeLists.txt
 └── README.md
 ```
@@ -70,6 +85,19 @@ SensorStorage/
 | Facade | Centralise les opérations à travers StorageManager. |
 | Decorator | Ajoute des fonctionnalités de mesure sans modifier les classes de stockage. |
 
+Diagramme UML : [docs/classe.puml](docs/classe.puml). Responsabilités des classes et justification des patterns : [docs/conception.md](docs/conception.md).
+
+## Validation des données
+
+Un `Sensor` est validé dans son constructeur et dans ses setters ; une donnée invalide lève `std::invalid_argument` et le capteur reste inchangé.
+
+| Champ | Règle |
+|---|---|
+| `id` | strictement positif, unique dans le stockage (doublon : `std::runtime_error`) |
+| `name`, `location`, `type` | non vides (les espaces seuls sont refusés) |
+| `value` | nombre fini (ni `NaN`, ni infini) |
+| `timestamp` | positif ou nul |
+
 ## Fonctionnalités implémentées
 
 - [x] Gestion des capteurs : ajout, recherche, modification et suppression.
@@ -80,9 +108,11 @@ SensorStorage/
 - [x] Changement de stratégie de stockage.
 - [x] Instrumentation avec Decorator.
 - [x] Benchmarks de performance B01 à B06.
-- [ ] Tests fonctionnels T01 à T10.
-- [ ] Validation avec AddressSanitizer.
-- [ ] Documentation UML.
+- [x] Validation des données et gestion des exceptions.
+- [x] Persistance CSV (`sensors.csv`, sauvegarde atomique).
+- [x] Tests fonctionnels T01 à T10.
+- [x] Validation avec AddressSanitizer.
+- [x] Documentation UML et invalidation des itérateurs.
 
 ## Compilation et exécution
 
@@ -106,7 +136,57 @@ cmake --build build
 
 Le chemin exact de l'exécutable dépend du générateur CMake utilisé.
 
+## Tests
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+`ctest` lance les tests fonctionnels (T01 à T10, avec la même numérotation que le cahier des charges) et les deux démonstrations (`iterator_demo`, `memory_demo`).
+
+### T09 : AddressSanitizer
+
+AddressSanitizer fonctionne avec GCC ou Clang sous Linux (ou WSL) :
+
+```bash
+cmake -S . -B build-asan -DENABLE_ASAN=ON
+cmake --build build-asan
+ctest --test-dir build-asan --output-on-failure
+```
+
+Résultat : les 36 vérifications sont réussies et aucune fuite ni aucun accès mémoire invalide n'est détecté, que ce soit dans les tests ou dans les démonstrations.
+
 ## Benchmarks
+
+Le benchmark (option 12 du menu) affiche ses résultats et **les ajoute** à `results/benchmarks.txt`, avec la date de chaque exécution. Pour produire les tableaux et les graphiques à partir de toutes les exécutions du fichier :
+
+```bash
+python scripts/plot_benchmarks.py
+```
+
+| Graphique | Contenu |
+|---|---|
+| [strategies_log.svg](results/graphs/strategies_log.svg) | B01 à B05 : temps selon la taille (échelles log) |
+| [strategies_100k.svg](results/graphs/strategies_100k.svg) | B01 à B05 à 100 000 capteurs |
+| [decorator_100k.svg](results/graphs/decorator_100k.svg) | B06 : surcoût du Decorator |
+
+Les moyennes détaillées par taille sont dans [results/benchmarks_summary.md](results/benchmarks_summary.md).
+
+### Complexités théoriques
+
+Chaque test exécute *n* opérations (B01 à B03), un parcours (B04) ou 100 requêtes couvrant au total *n* éléments (B05). Le coût total attendu est donc :
+
+| Test | MapStorage (`std::map`) | HashStorage (`std::unordered_map`) |
+|---|---|---|
+| B01 Insertion de *n* capteurs | O(n log n) | O(n) en moyenne |
+| B02 *n* recherches exactes | O(n log n) | O(n) en moyenne |
+| B03 *n* suppressions | O(n log n) | O(n) en moyenne |
+| B04 Parcours complet (`getAll`) | O(n), déjà trié | O(n log n) : copie puis **tri** par ID |
+| B05 100 requêtes par intervalle | O(100 log n + n) avec `lower_bound` | O(100 × n) : chaque requête parcourt toute la table |
+
+Lorsque *n* est multiplié par 100 (de 1 000 à 100 000), on attend un facteur d'environ 100 pour O(n) et d'environ 167 pour O(n log n). Les facteurs mesurés figurent dans `benchmarks_summary.md`. Un facteur plus élevé que prévu s'explique surtout par les **défauts de cache** : à 100 000 capteurs, les nœuds de la `map` et les buckets de la table ne tiennent plus dans le cache du processeur.
 
 Les performances sont évaluées avec deux implémentations :
 
@@ -196,9 +276,9 @@ Les mesures du Decorator montrent également l'importance de prendre en compte l
 
 ## État du projet
 
-Le moteur de stockage, les stratégies de stockage, les patrons de conception et les benchmarks B01 à B06 sont implémentés.
+Toutes les fonctionnalités obligatoires (F01 à F12), les patterns, les benchmarks (B01 à B06), les tests (T01 à T10) et la validation AddressSanitizer sont réalisés.
 
-Les tests fonctionnels, la validation mémoire et la documentation UML restent à finaliser.
+Il reste à rédiger le rapport technique (L05).
 
 ## Auteur
 
