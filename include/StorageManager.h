@@ -33,6 +33,7 @@ class StorageManager {
 
 private:
     std::unique_ptr<IStorage> storage; //StorageManager possede un pointeur vers IStorage, mais il peut pointer vers un MapStorage et HashStorage
+    StorageType currentType; //strategie actuellement utilisee
     bool instrumentationEnabled = false; //pour memoriser si l instrumentation est activee
 
 public:
@@ -54,6 +55,8 @@ public:
     void clear();
 
     void changeStrategy(StorageType newType);
+
+    std::string getStrategyName() const;
 
     std::vector<Sensor> filterByType(
     const std::string& type) const;

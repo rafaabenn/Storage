@@ -23,6 +23,13 @@ public:
            std::int64_t timestamp,
            bool active);
 
+    void setName(const std::string& name);
+void setLocation(const std::string& location);
+void setType(const std::string& type);
+void setValue(double value);
+void setTimestamp(std::int64_t timestamp);
+void setActive(bool active);
+
     int getId() const;
     std::string getName() const;
     std::string getLocation() const;

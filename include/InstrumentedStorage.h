@@ -17,6 +17,8 @@ private:
     mutable std::size_t findCount = 0;
     mutable std::size_t removeCount = 0;
     mutable std::size_t updateCount = 0;
+    mutable std::size_t rangeCount = 0;
+    mutable double rangeTimeMs = 0.0;
 
     mutable double totalTimeMs = 0.0;
 
@@ -46,6 +48,10 @@ public:
     StorageStats getStatistics() const override;
 
     void displayStatistics() const;
+
+    // Remplace le stockage interne (changement de strategie) en gardant les compteurs
+    void setInnerStorage(std::unique_ptr<IStorage> storage);
+
 };
 
 #endif

@@ -22,6 +22,14 @@ InstrumentedStorage::InstrumentedStorage(std::unique_ptr<IStorage> storage)
     }
 }
 
+// CHANGEMENT DU STOCKAGE INTERNE (les compteurs sont conserves)
+void InstrumentedStorage::setInnerStorage(std::unique_ptr<IStorage> storage) {
+    if (!storage) {
+        throw std::invalid_argument("Le stockage ne peut pas etre null.");
+    }
+    innerStorage = std::move(storage);
+}
+
 // AJOUT
 void InstrumentedStorage::add(const Sensor& sensor) {
     auto start = steady_clock::now();
@@ -83,7 +91,18 @@ std::vector<Sensor> InstrumentedStorage::getAll() const {
 
 // RECHERCHE PAR INTERVALLE
 std::vector<Sensor> InstrumentedStorage::getRange(int minId, int maxId) const {
-    return innerStorage->getRange(minId, maxId);
+    auto start = steady_clock::now();
+
+    auto result = innerStorage->getRange(minId, maxId);
+
+    auto end = steady_clock::now();
+
+    rangeCount++;
+    double elapsed = duration<double, std::milli>(end - start).count();
+    rangeTimeMs += elapsed;
+    totalTimeMs += elapsed;
+
+    return result;
 }
 
 // VIDER LE STOCKAGE
@@ -118,5 +137,7 @@ void InstrumentedStorage::displayStatistics() const {
     std::cout << "Nombre de recherches : " << findCount << '\n';
     std::cout << "Nombre de modifications : " << updateCount << '\n';
     std::cout << "Nombre de suppressions : " << removeCount << '\n';
+    std::cout << "Nombre de recherches par intervalle : " << rangeCount
+              << " (" << rangeTimeMs << " ms)\n";
     std::cout << "Temps total : " << totalTimeMs << " ms\n";
 }

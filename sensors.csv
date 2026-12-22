@@ -1,0 +1,5 @@
+ID;Name;Location;Type;Value;Timestamp;Active
+101;"Temperature_1";"Laboratoire";"Temperature";28.2;1000;1
+102;"Temperature_2";"Laboratoire";"Temperature";28;3000;0
+103;"Pressure_1";"Atelier";"Pression";2.4;2000;1
+106;"sensor";"laboratoire";"Temperature";99;3000;0

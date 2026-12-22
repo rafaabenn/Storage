@@ -5,6 +5,9 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <ctime>
+#include <filesystem>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
@@ -16,6 +19,62 @@ using namespace std::chrono;
 
 constexpr int REPETITIONS = 5;
 constexpr int RANGE_QUERIES = 100;
+const string RESULTS_FILE = "results/benchmarks.txt";
+
+// Buffer qui duplique tout ce qui est ecrit vers deux destinations
+// (console + fichier)
+class TeeBuffer : public streambuf
+{
+public:
+    TeeBuffer(streambuf* first, streambuf* second)
+        : first(first), second(second) {}
+
+protected:
+    int overflow(int c) override
+    {
+        if (c == EOF)
+            return traits_type::not_eof(c);
+
+        const int r1 = first->sputc(static_cast<char>(c));
+        const int r2 = second->sputc(static_cast<char>(c));
+
+        return (r1 == EOF || r2 == EOF) ? EOF : c;
+    }
+
+    int sync() override
+    {
+        const int r1 = first->pubsync();
+        const int r2 = second->pubsync();
+        return (r1 == 0 && r2 == 0) ? 0 : -1;
+    }
+
+private:
+    streambuf* first;
+    streambuf* second;
+};
+
+// Redirige cout vers console + fichier, et restaure cout a la destruction
+// (meme si une exception est levee pendant le benchmark)
+class CoutTee
+{
+public:
+    explicit CoutTee(ofstream& file)
+        : tee(cout.rdbuf(), file.rdbuf()),
+          original(cout.rdbuf(&tee)) {}
+
+    ~CoutTee()
+    {
+        cout.flush();
+        cout.rdbuf(original);
+    }
+
+    CoutTee(const CoutTee&) = delete;
+    CoutTee& operator=(const CoutTee&) = delete;
+
+private:
+    TeeBuffer tee;
+    streambuf* original;
+};
 
 // Génération des capteurs pour les tests
 vector<Sensor> generateSensors(int n)
@@ -401,10 +460,31 @@ void Benchmark::run()
 {
     vector<int> sizes = {1000, 10000, 100000};
 
+    filesystem::create_directories(
+        filesystem::path(RESULTS_FILE).parent_path());
+
+    // ios::app : chaque execution est ajoutee a la fin du fichier
+    ofstream file(RESULTS_FILE, ios::app);
+    if (!file)
+    {
+        throw runtime_error("Impossible d'ouvrir " + RESULTS_FILE);
+    }
+
+    // Tout ce qui est affiche avec cout pendant le benchmark
+    // est aussi ecrit dans le fichier
+    CoutTee tee(file);
+    const ios::fmtflags savedFlags = cout.flags();
+    const streamsize savedPrecision = cout.precision();
+
     cout << "\n";
     cout << "########################################\n";
     cout << "       BENCHMARK DU MOTEUR DE STOCKAGE\n";
     cout << "########################################\n";
+
+    // Date et heure de l'execution
+    const time_t now = time(nullptr);
+    cout << "Date d'execution      : "
+         << put_time(localtime(&now), "%d/%m/%Y %H:%M:%S") << '\n';
 
     cout << "Nombre de repetitions : " << REPETITIONS << endl;
 
@@ -433,4 +513,9 @@ void Benchmark::run()
 
         benchmarkDecorator(StorageType::HASH, "HashStorage", n);
     }
+
+    cout << "\nResultats enregistres dans " << RESULTS_FILE << "\n";
+
+    cout.flags(savedFlags);
+    cout.precision(savedPrecision);
 }

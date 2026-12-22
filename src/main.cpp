@@ -1,4 +1,5 @@
 
+#include "SensorFileManager.h"
 #include "StorageManager.h"
 #include "Benchmark.h"
 
@@ -7,8 +8,11 @@
 #include <string>
 #include <limits>
 #include <cstdint>
+#include <vector>
 
 using namespace std;
+
+const string FILENAME = "sensors.csv";
 
 // ====================== SAISIE SECURISEE ======================
 
@@ -68,6 +72,58 @@ bool readStatus() {
     return choice == 1;
 }
 
+// Saisie optionnelle : Entree vide = garder la valeur actuelle
+string readOptionalString(const string& label, const string& current) {
+    string value = readString(label + " [" + current + "] : ");
+    return value.empty() ? current : value;
+}
+
+double readOptionalDouble(const string& label, double current) {
+    while (true) {
+        string text = readString(label + " [" + to_string(current) + "] : ");
+        if (text.empty())
+            return current;
+        try {
+            size_t pos;
+            double value = stod(text, &pos);
+            if (pos == text.size())
+                return value;
+        }
+        catch (const exception&) {}
+        cout << "Entree invalide. Reessayez.\n";
+    }
+}
+
+int64_t readOptionalInt64(const string& label, int64_t current) {
+    while (true) {
+        string text = readString(label + " [" + to_string(current) + "] : ");
+        if (text.empty())
+            return current;
+        try {
+            size_t pos;
+            long long value = stoll(text, &pos);
+            if (pos == text.size())
+                return value;
+        }
+        catch (const exception&) {}
+        cout << "Entree invalide. Reessayez.\n";
+    }
+}
+
+bool readOptionalStatus(bool current) {
+    while (true) {
+        string text = readString(string("Statut (1 = Actif, 0 = Inactif) [")
+                                 + (current ? "1" : "0") + "] : ");
+        if (text.empty())
+            return current;
+        if (text == "1")
+            return true;
+        if (text == "0")
+            return false;
+        cout << "Choix invalide.\n";
+    }
+}
+
 // ====================== CREATION CAPTEUR ======================
 
 Sensor inputSensor() {
@@ -78,13 +134,20 @@ Sensor inputSensor() {
     string location = readString("Localisation : ");
     string type = readString("Type : ");
     double value = readDouble("Valeur mesuree : ");
-    int64_t timestamp = readInt("Timestamp : ");
+
+    int64_t timestamp;
+    cout << "Timestamp : ";
+
+    while (!(cin >> timestamp)) {
+        cout << "Timestamp invalide. Reessayez : ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
     bool active = readStatus();
 
-    return Sensor(
-        id, name, location, type,
-        value, timestamp, active
-    );
+    return Sensor(id, name, location, type, value, timestamp, active);
 }
 
 // ====================== AFFICHAGE ======================
@@ -114,7 +177,7 @@ void displaySensors(const vector<Sensor>& sensors) {
     cout << "\nNombre de capteurs : " << sensors.size() << '\n';
 }
 
-// ====================== MENU FILTRAGE ======================
+// ====================== FILTRAGE ======================
 
 void filterMenu(StorageManager& manager) {
     cout << "\n===== FILTRAGE =====\n";
@@ -157,16 +220,18 @@ void displayStatistics(StorageManager& manager) {
     cout << "Total des capteurs : " << stats.totalSensors << '\n';
     cout << "Capteurs actifs    : " << stats.activeSensors << '\n';
     cout << "Capteurs inactifs  : " << stats.inactiveSensors << '\n';
+
     cout << fixed << setprecision(2);
     cout << "Valeur moyenne     : " << stats.averageValue << '\n';
 }
 
 // ====================== MENU PRINCIPAL ======================
 
-void displayMenu() {
+void displayMenu(const StorageManager& manager) {
     cout << "\n";
     cout << "========================================\n";
     cout << "       SENSOR STORAGE ENGINE\n";
+    cout << "   Strategie active : " << manager.getStrategyName() << '\n';
     cout << "========================================\n";
     cout << "1.  Ajouter un capteur\n";
     cout << "2.  Rechercher un capteur\n";
@@ -189,13 +254,25 @@ void displayMenu() {
 // ====================== MAIN ======================
 
 int main() {
-    StorageType currentType = StorageType::MAP;
-    StorageManager manager(currentType);
+    StorageManager manager(StorageType::MAP);
+
+    // Charger les donnees sauvegardees
+    try {
+        SensorFileManager::load(manager, FILENAME);
+
+        cout << "Donnees chargees : "
+             << manager.getAllSensors().size()
+             << " capteur(s).\n";
+    }
+    catch (const exception& e) {
+        cerr << "Erreur de chargement : " << e.what() << '\n';
+        return 1;
+    }
 
     int choice;
 
     do {
-        displayMenu();
+        displayMenu(manager);
         choice = readInt("Votre choix : ");
 
         try {
@@ -204,7 +281,9 @@ int main() {
                 case 1: {
                     Sensor sensor = inputSensor();
                     manager.addSensor(sensor);
-                    cout << "\nCapteur ajoute avec succes.\n";
+
+                    SensorFileManager::save(manager, FILENAME);
+                    cout << "\nCapteur ajoute et sauvegarde.\n";
                     break;
                 }
 
@@ -223,23 +302,29 @@ int main() {
                 case 3: {
                     int id = readInt("ID du capteur a modifier : ");
 
-                    if (!manager.findSensor(id).has_value()) {
+                    auto existing = manager.findSensor(id);
+                    if (!existing.has_value()) {
                         cout << "\nCapteur introuvable.\n";
                         break;
                     }
 
-                    cout << "Saisissez les nouvelles informations :\n";
-                    Sensor sensor = inputSensor();
+                    Sensor sensor = *existing;
+                    cout << "Appuyez sur Entree pour garder la valeur actuelle.\n";
 
-                    if (sensor.getId() != id) {
-                        cout << "Erreur : l'ID doit rester identique.\n";
-                        break;
+                    sensor.setName(readOptionalString("Nom", sensor.getName()));
+                    sensor.setLocation(readOptionalString("Localisation", sensor.getLocation()));
+                    sensor.setType(readOptionalString("Type", sensor.getType()));
+                    sensor.setValue(readOptionalDouble("Valeur mesuree", sensor.getValue()));
+                    sensor.setTimestamp(readOptionalInt64("Timestamp", sensor.getTimestamp()));
+                    sensor.setActive(readOptionalStatus(sensor.isActive()));
+
+                    if (manager.updateSensor(id, sensor)) {
+                        SensorFileManager::save(manager, FILENAME);
+                        cout << "Capteur modifie et sauvegarde.\n";
                     }
-
-                    if (manager.updateSensor(id, sensor))
-                        cout << "Capteur modifie avec succes.\n";
-                    else
+                    else {
                         cout << "Modification impossible.\n";
+                    }
 
                     break;
                 }
@@ -247,22 +332,26 @@ int main() {
                 case 4: {
                     int id = readInt("ID du capteur a supprimer : ");
 
-                    if (manager.removeSensor(id))
-                        cout << "Capteur supprime avec succes.\n";
-                    else
+                    if (manager.removeSensor(id)) {
+                        SensorFileManager::save(manager, FILENAME);
+                        cout << "Capteur supprime et sauvegarde.\n";
+                    }
+                    else {
                         cout << "Capteur introuvable.\n";
+                    }
 
                     break;
                 }
 
                 case 5: {
+                    cout << "\n--- Capteurs (strategie "
+                         << manager.getStrategyName() << ") ---\n";
                     displaySensors(manager.getAllSensors());
                     break;
                 }
 
                 case 6: {
-                    // getAllSensors retourne les capteurs tries
-                    // par ID croissant dans les deux strategies.
+                    cout << "\n--- Parcours par ID croissant ---\n";
                     displaySensors(manager.getAllSensors());
                     break;
                 }
@@ -300,8 +389,10 @@ int main() {
 
                     if (confirmation == 1) {
                         manager.clear();
-                        cout << "Stockage reinitialise.\n";
-                    } else {
+                        SensorFileManager::save(manager, FILENAME);
+                        cout << "Stockage reinitialise et sauvegarde.\n";
+                    }
+                    else {
                         cout << "Operation annulee.\n";
                     }
 
@@ -316,12 +407,10 @@ int main() {
 
                     if (strategy == 1) {
                         manager.changeStrategy(StorageType::MAP);
-                        currentType = StorageType::MAP;
                         cout << "Strategie MAP activee.\n";
                     }
                     else if (strategy == 2) {
                         manager.changeStrategy(StorageType::HASH);
-                        currentType = StorageType::HASH;
                         cout << "Strategie HASH activee.\n";
                     }
                     else {
@@ -347,9 +436,13 @@ int main() {
                     break;
                 }
 
-                case 0:
-                    cout << "\nFermeture de l'application.\n";
+                case 0: {
+                    // Sauvegarde finale avant fermeture
+                    SensorFileManager::save(manager, FILENAME);
+                    cout << "\nDonnees sauvegardees.\n";
+                    cout << "Fermeture de l'application.\n";
                     break;
+                }
 
                 default:
                     cout << "\nChoix invalide.\n";

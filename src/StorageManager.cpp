@@ -4,8 +4,17 @@
 #include "InstrumentedStorage.h"
 #include <iostream>
 
-StorageManager::StorageManager(StorageType type) {
+StorageManager::StorageManager(StorageType type) : currentType(type) {
     storage = StorageFactory::create(type);
+}
+
+std::string StorageManager::getStrategyName() const {
+    std::string name = (currentType == StorageType::MAP)
+        ? "MapStorage (std::map)"
+        : "HashStorage (std::unordered_map)";
+    if (instrumentationEnabled)
+        name += " + Instrumentation";
+    return name;
 }
 
 void StorageManager::addSensor(const Sensor& sensor) {
@@ -49,12 +58,14 @@ void StorageManager::changeStrategy(StorageType newType) {
     }
 
     if (instrumentationEnabled) {
-        newStorage = std::make_unique<InstrumentedStorage>(
-            std::move(newStorage)
-        );
+        // on garde le meme Decorator pour ne pas perdre ses compteurs
+        auto* instrumented = dynamic_cast<InstrumentedStorage*>(storage.get());
+        instrumented->setInnerStorage(std::move(newStorage));
     }
-
-    storage = std::move(newStorage);
+    else {
+        storage = std::move(newStorage);
+    }
+    currentType = newType;
 }
 
 std::vector<Sensor> StorageManager::filterByType(

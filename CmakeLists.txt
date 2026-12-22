@@ -17,6 +17,7 @@ set(SOURCES
     src/StorageManager.cpp
     src/InstrumentedStorage.cpp
     src/Benchmark.cpp
+    src/SensorFileManager.cpp
 )
 
 add_executable(SensorStorage ${SOURCES})

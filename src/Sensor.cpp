@@ -46,3 +46,28 @@ std::int64_t Sensor::getTimestamp() const {
 bool Sensor::isActive() const {
     return active;
 }
+
+// Setters
+void Sensor::setName(const std::string& newName) {
+    name = newName;
+}
+
+void Sensor::setLocation(const std::string& newLocation) {
+    location = newLocation;
+}
+
+void Sensor::setType(const std::string& newType) {
+    type = newType;
+}
+
+void Sensor::setValue(double newValue) {
+    value = newValue;
+}
+
+void Sensor::setTimestamp(std::int64_t newTimestamp) {
+    timestamp = newTimestamp;
+}
+
+void Sensor::setActive(bool newActive) {
+    active = newActive;
+}
