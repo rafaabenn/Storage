@@ -103,11 +103,18 @@ void SensorFileManager::load(
             );
         }
 
-        Sensor sensor(
-            id, name, location, type,
-            value, timestamp, active == 1
-        );
+        try {
+            Sensor sensor(
+                id, name, location, type,
+                value, timestamp, active == 1
+            );
 
-        manager.addSensor(sensor);
+            manager.addSensor(sensor);
+        }
+        catch (const exception& e) {
+            throw runtime_error(
+                "Ligne " + to_string(lineNumber) + " : " + e.what()
+            );
+        }
     }
 }

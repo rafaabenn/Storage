@@ -1,6 +1,43 @@
 #include "Sensor.h"
 
-// Constructeur
+#include <cmath>
+#include <stdexcept>
+
+// ====================== VALIDATION ======================
+
+namespace {
+
+int validateId(int id) {
+    if (id <= 0) {
+        throw std::invalid_argument("ID invalide : doit etre strictement positif.");
+    }
+    return id;
+}
+
+const std::string& validateText(const std::string& text, const std::string& field) {
+    if (text.find_first_not_of(" \t\r\n") == std::string::npos) {
+        throw std::invalid_argument(field + " invalide : ne doit pas etre vide.");
+    }
+    return text;
+}
+
+double validateValue(double value) {
+    if (!std::isfinite(value)) {
+        throw std::invalid_argument("Valeur invalide : doit etre un nombre fini.");
+    }
+    return value;
+}
+
+std::int64_t validateTimestamp(std::int64_t timestamp) {
+    if (timestamp < 0) {
+        throw std::invalid_argument("Timestamp invalide : doit etre positif ou nul.");
+    }
+    return timestamp;
+}
+
+} // namespace
+
+// Constructeur : chaque champ est valide avant la construction
 Sensor::Sensor(int id,
                const std::string& name,
                const std::string& location,
@@ -8,12 +45,12 @@ Sensor::Sensor(int id,
                double value,
                std::int64_t timestamp,
                bool active)
-    : id(id),
-      name(name),
-      location(location),
-      type(type),
-      value(value),
-      timestamp(timestamp),
+    : id(validateId(id)),
+      name(validateText(name, "Nom")),
+      location(validateText(location, "Localisation")),
+      type(validateText(type, "Type")),
+      value(validateValue(value)),
+      timestamp(validateTimestamp(timestamp)),
       active(active)
 {
 }
@@ -47,25 +84,26 @@ bool Sensor::isActive() const {
     return active;
 }
 
-// Setters
+// Setters : la validation a lieu avant l'affectation,
+// donc en cas d'exception le capteur reste inchange
 void Sensor::setName(const std::string& newName) {
-    name = newName;
+    name = validateText(newName, "Nom");
 }
 
 void Sensor::setLocation(const std::string& newLocation) {
-    location = newLocation;
+    location = validateText(newLocation, "Localisation");
 }
 
 void Sensor::setType(const std::string& newType) {
-    type = newType;
+    type = validateText(newType, "Type");
 }
 
 void Sensor::setValue(double newValue) {
-    value = newValue;
+    value = validateValue(newValue);
 }
 
 void Sensor::setTimestamp(std::int64_t newTimestamp) {
-    timestamp = newTimestamp;
+    timestamp = validateTimestamp(newTimestamp);
 }
 
 void Sensor::setActive(bool newActive) {

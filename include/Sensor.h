@@ -4,6 +4,18 @@
 #include <string>
 #include <cstdint>
 
+/*
+Regles de validation d'un capteur (std::invalid_argument sinon) :
+- id        : strictement positif
+- name      : non vide (hors espaces)
+- location  : non vide (hors espaces)
+- type      : non vide (hors espaces)
+- value     : nombre fini (ni NaN, ni infini)
+- timestamp : positif ou nul
+Le constructeur et les setters appliquent les memes regles :
+un Sensor ne peut donc jamais etre dans un etat invalide.
+*/
+
 class Sensor {
 private:
     int id;
@@ -24,11 +36,11 @@ public:
            bool active);
 
     void setName(const std::string& name);
-void setLocation(const std::string& location);
-void setType(const std::string& type);
-void setValue(double value);
-void setTimestamp(std::int64_t timestamp);
-void setActive(bool active);
+    void setLocation(const std::string& location);
+    void setType(const std::string& type);
+    void setValue(double value);
+    void setTimestamp(std::int64_t timestamp);
+    void setActive(bool active);
 
     int getId() const;
     std::string getName() const;
