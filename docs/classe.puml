@@ -1,74 +1,146 @@
-classDiagram
+@startuml SensorStorage
+' Diagramme de classes - Moteur de stockage de capteurs
+' Rendu : extension PlantUML (VS Code) ou https://www.plantuml.com
+' Justification des responsabilites : docs/conception.md
+
+skinparam classAttributeIconSize 0
+hide empty members
 
 class Sensor {
-    -int id
-    -string name
-    -string location
-    -string type
-    -double value
-    -int64_t timestamp
-    -bool active
-    +getId() int
-    +getName() string
-    +getValue() double
-    +setValue(double) void
+  - id : int
+  - name : string
+  - location : string
+  - type : string
+  - value : double
+  - timestamp : int64_t
+  - active : bool
+  + Sensor(id, name, location, type, value, timestamp, active)
+  + getId() : int
+  + getName() : string
+  + getLocation() : string
+  + getType() : string
+  + getValue() : double
+  + getTimestamp() : int64_t
+  + isActive() : bool
+  + setName(string) : void
+  + setLocation(string) : void
+  + setType(string) : void
+  + setValue(double) : void
+  + setTimestamp(int64_t) : void
+  + setActive(bool) : void
+}
+note right of Sensor
+  Validation dans le constructeur et les setters :
+  id > 0, textes non vides, value finie,
+  timestamp >= 0 (sinon invalid_argument)
+end note
+
+class StorageStats <<struct>> {
+  + totalSensors : size_t
+  + activeSensors : size_t
+  + inactiveSensors : size_t
+  + averageValue : double
 }
 
-class IStorage {
-    <<interface>>
-    +add(Sensor) void
-    +find(int) Sensor*
-    +remove(int) bool
-    +update(int, Sensor) bool
-    +getAll() vector
-    +clear() void
-    +getRange(int,int) vector
-    +filter(SensorFilter) vector
-    +getStats() StorageStats
+enum StorageType {
+  MAP
+  HASH
+}
+
+interface IStorage <<Strategy>> {
+  + add(sensor : Sensor) : void
+  + find(id : int) : optional<Sensor>
+  + update(id : int, sensor : Sensor) : bool
+  + remove(id : int) : bool
+  + getAll() : vector<Sensor>
+  + getRange(minId : int, maxId : int) : vector<Sensor>
+  + clear() : void
+  + filterByType(type : string) : vector<Sensor>
+  + filterByStatus(active : bool) : vector<Sensor>
+  + filterByLocation(location : string) : vector<Sensor>
+  + getStatistics() : StorageStats
 }
 
 class MapStorage {
-    -map~int,Sensor~ data
+  - sensors : map<int, Sensor>
 }
 
 class HashStorage {
-    -unordered_map~int,Sensor~ data
+  - sensors : unordered_map<int, Sensor>
 }
 
-class StorageManager {
-    -unique_ptr~IStorage~ storage
-    +addSensor(Sensor) void
-    +findSensor(int) Sensor*
-    +updateSensor(int,Sensor) bool
-    +removeSensor(int) bool
-    +switchStrategy() void
+class InstrumentedStorage <<Decorator>> {
+  - innerStorage : unique_ptr<IStorage>
+  - addCount : size_t
+  - findCount : size_t
+  - updateCount : size_t
+  - removeCount : size_t
+  - rangeCount : size_t
+  - rangeTimeMs : double
+  - totalTimeMs : double
+  + InstrumentedStorage(storage : unique_ptr<IStorage>)
+  + displayStatistics() : void
+  + setInnerStorage(storage : unique_ptr<IStorage>) : void
 }
 
-class StorageFactory {
-    +create(StorageType) unique_ptr
+class StorageFactory <<Factory>> {
+  + {static} create(type : StorageType) : unique_ptr<IStorage>
 }
 
-class InstrumentedStorage {
-    -unique_ptr~IStorage~ storage
-    -int operationCount
-    +getExecutionTime() double
+class StorageManager <<Facade>> {
+  - storage : unique_ptr<IStorage>
+  - currentType : StorageType
+  - instrumentationEnabled : bool
+  + StorageManager(type : StorageType)
+  + addSensor(sensor : Sensor) : void
+  + findSensor(id : int) : optional<Sensor>
+  + updateSensor(id : int, sensor : Sensor) : bool
+  + removeSensor(id : int) : bool
+  + getAllSensors() : vector<Sensor>
+  + getSensorsInRange(minId : int, maxId : int) : vector<Sensor>
+  + filterByType(type : string) : vector<Sensor>
+  + filterByStatus(active : bool) : vector<Sensor>
+  + filterByLocation(location : string) : vector<Sensor>
+  + getStatistics() : StorageStats
+  + clear() : void
+  + changeStrategy(newType : StorageType) : void
+  + getStrategyName() : string
+  + enableInstrumentation() : void
+  + displayInstrumentationStatistics() : void
+}
+
+class SensorFileManager {
+  + {static} load(manager : StorageManager, filename : string) : void
+  + {static} save(manager : StorageManager, filename : string) : void
 }
 
 class Benchmark {
-    +runInsertion() void
-    +runSearch() void
-    +runDeletion() void
-    +runTraversal() void
-    +runRangeSearch() void
+  + {static} run() : void
 }
+
+class "main (console)" as Main
 
 IStorage <|.. MapStorage
 IStorage <|.. HashStorage
 IStorage <|.. InstrumentedStorage
 
-StorageManager o-- IStorage
-StorageFactory ..> IStorage : creates
-InstrumentedStorage o-- IStorage : wraps
-Benchmark ..> IStorage : measures
-MapStorage --> Sensor
-HashStorage --> Sensor
+MapStorage *-- "0..*" Sensor
+HashStorage *-- "0..*" Sensor
+InstrumentedStorage *-- "1" IStorage : innerStorage >
+
+StorageManager *-- "1" IStorage : storage >
+StorageManager ..> StorageFactory : utilise
+StorageManager ..> InstrumentedStorage : enveloppe
+StorageFactory ..> MapStorage : cree
+StorageFactory ..> HashStorage : cree
+StorageFactory ..> StorageType
+IStorage ..> StorageStats
+
+Main --> StorageManager
+Main ..> SensorFileManager
+Main ..> Benchmark
+SensorFileManager ..> StorageManager
+Benchmark ..> StorageFactory
+Benchmark ..> InstrumentedStorage
+
+@enduml
