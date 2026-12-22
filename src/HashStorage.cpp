@@ -79,6 +79,13 @@ std::vector<Sensor> HashStorage::getRange(int minId, int maxId) const {
         }
     }
 
+    // unordered_map ne garantit aucun ordre : on trie pour renvoyer
+    // le meme resultat que MapStorage (ID croissants)
+    std::sort(result.begin(), result.end(),
+        [](const Sensor& a, const Sensor& b) {
+            return a.getId() < b.getId();
+        });
+
     return result;
 }
 
