@@ -1,0 +1,36 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='440' viewBox='0 0 840 440' font-family='Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='840' height='440' fill='#ffffff'/>
+<text x='20.0' y='30.0' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>Temps moyen a 100 000 capteurs</text>
+<text x='20.0' y='52.0' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>Moyenne de 8 execution(s) x 5 repetitions</text>
+<rect x='20' y='68' width='12' height='12' rx='3' fill='#257de0'/>
+<text x='38.0' y='78.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>MapStorage</text>
+<rect x='170' y='68' width='12' height='12' rx='3' fill='#f47230'/>
+<text x='188.0' y='78.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>HashStorage</text>
+<line x1='210' x2='210' y1='94' y2='400' stroke='#bdbdbd' stroke-width='1'/>
+<text x='198.0' y='123.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal'>B01 Insertion</text>
+<path d='M210,100 h25.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-25.1 z' fill='#257de0'/>
+<text x='245.1' y='113.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>22.5 ms</text>
+<path d='M210,120 h25.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-25.0 z' fill='#f47230'/>
+<text x='245.0' y='133.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>22.5 ms</text>
+<text x='198.0' y='183.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal'>B02 Recherche exacte</text>
+<path d='M210,160 h9.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-9.8 z' fill='#257de0'/>
+<text x='229.8' y='173.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>10.7 ms</text>
+<path d='M210,180 h3.0 a3.023899153995673,3.023899153995673 0 0 1 3.023899153995673,3.023899153995673 v11.952201692008654 a3.023899153995673,3.023899153995673 0 0 1 -3.023899153995673,3.023899153995673 h-3.0 z' fill='#f47230'/>
+<text x='222.0' y='193.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>4.68 ms</text>
+<text x='198.0' y='243.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal'>B03 Suppression</text>
+<path d='M210,220 h11.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-11.1 z' fill='#257de0'/>
+<text x='231.1' y='233.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>11.7 ms</text>
+<path d='M210,240 h7.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-7.3 z' fill='#f47230'/>
+<text x='227.3' y='253.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>8.72 ms</text>
+<text x='198.0' y='303.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal'>B04 Parcours complet</text>
+<path d='M210,280 h17.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-17.2 z' fill='#257de0'/>
+<text x='237.2' y='293.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>16.4 ms</text>
+<path d='M210,300 h46.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-46.6 z' fill='#f47230'/>
+<text x='266.6' y='313.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>39.1 ms</text>
+<text x='198.0' y='363.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal'>B05 Recherche par intervalle</text>
+<path d='M210,340 h6.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-6.6 z' fill='#257de0'/>
+<text x='226.6' y='353.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>8.18 ms</text>
+<path d='M210,360 h516.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-516.0 z' fill='#f47230'/>
+<text x='736.0' y='373.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>402 ms</text>
+<text x='20.0' y='426.0' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Plus court = plus rapide.</text>
+</svg>

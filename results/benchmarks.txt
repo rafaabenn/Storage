@@ -2,6 +2,7 @@
 ########################################
        BENCHMARK DU MOTEUR DE STOCKAGE
 ########################################
+Date d'execution      : 22/12/2026 00:48:40
 Nombre de repetitions : 5
 
 
@@ -11,21 +12,21 @@ Nombre de repetitions : 5
 Stockage : MapStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 0.1598 ms
-Recherche       : 0.0493 ms
-Suppression     : 0.0807 ms
-Parcours        : 0.1393 ms
-Recherche range : 0.1228 ms
+Insertion       : 0.2865 ms
+Recherche       : 0.0689 ms
+Suppression     : 0.0917 ms
+Parcours        : 0.1893 ms
+Recherche range : 0.2761 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 0.1711 ms
-Recherche       : 0.0292 ms
-Suppression     : 0.0967 ms
-Parcours        : 0.2441 ms
-Recherche range : 0.5810 ms
+Insertion       : 0.4854 ms
+Recherche       : 0.0609 ms
+Suppression     : 0.1207 ms
+Parcours        : 0.6126 ms
+Recherche range : 0.9302 ms
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -34,21 +35,21 @@ Recherche range : 0.5810 ms
 Stockage : MapStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 1.5888 ms
-Recherche       : 0.6402 ms
-Suppression     : 0.9719 ms
-Parcours        : 2.2546 ms
-Recherche range : 1.5219 ms
+Insertion       : 3.0245 ms
+Recherche       : 0.8045 ms
+Suppression     : 1.1276 ms
+Parcours        : 1.9265 ms
+Recherche range : 0.6491 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 3.8212 ms
-Recherche       : 1.1035 ms
-Suppression     : 0.9160 ms
-Parcours        : 4.8874 ms
-Recherche range : 10.0728 ms
+Insertion       : 3.0593 ms
+Recherche       : 0.2985 ms
+Suppression     : 0.7502 ms
+Parcours        : 3.4560 ms
+Recherche range : 13.9211 ms
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -57,21 +58,21 @@ Recherche range : 10.0728 ms
 Stockage : MapStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 25.3980 ms
-Recherche       : 9.9040 ms
-Suppression     : 11.3574 ms
-Parcours        : 17.9367 ms
-Recherche range : 7.1459 ms
+Insertion       : 33.8933 ms
+Recherche       : 16.7551 ms
+Suppression     : 19.0756 ms
+Parcours        : 24.4603 ms
+Recherche range : 12.1668 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 29.6096 ms
-Recherche       : 4.4677 ms
-Suppression     : 10.4828 ms
-Parcours        : 37.9527 ms
-Recherche range : 618.9668 ms
+Insertion       : 43.1269 ms
+Recherche       : 5.7577 ms
+Suppression     : 11.8881 ms
+Parcours        : 54.4431 ms
+Recherche range : 442.7974 ms
 
 
 Benchmark termine avec succes !
@@ -90,49 +91,293 @@ Nombre de capteurs : 1000
 ========================================
 
 INSERTION
-Sans Decorator : 0.2050 ms
-Avec Decorator : 0.3852 ms
-Surcout        : 87.9208 %
+Sans Decorator : 0.1519 ms
+Avec Decorator : 0.3147 ms
+Surcout        : 107.2040 %
+
+RECHERCHE
+Sans Decorator : 0.0633 ms
+Avec Decorator : 0.1851 ms
+Surcout        : 192.2615 %
+
+MODIFICATION
+Sans Decorator : 0.1161 ms
+Avec Decorator : 0.2303 ms
+Surcout        : 98.3977 %
+
+SUPPRESSION
+Sans Decorator : 0.0673 ms
+Avec Decorator : 0.1966 ms
+Surcout        : 192.1522 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.1602 ms
+Avec Decorator : 0.4301 ms
+Surcout        : 168.4894 %
+
+RECHERCHE
+Sans Decorator : 0.0265 ms
+Avec Decorator : 0.1563 ms
+Surcout        : 490.7785 %
+
+MODIFICATION
+Sans Decorator : 0.0785 ms
+Avec Decorator : 0.2052 ms
+Surcout        : 161.4169 %
+
+SUPPRESSION
+Sans Decorator : 0.1640 ms
+Avec Decorator : 0.3114 ms
+Surcout        : 89.9244 %
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.5690 ms
+Avec Decorator : 3.3201 ms
+Surcout        : 111.6060 %
+
+RECHERCHE
+Sans Decorator : 0.7924 ms
+Avec Decorator : 2.8000 ms
+Surcout        : 253.3505 %
+
+MODIFICATION
+Sans Decorator : 1.6988 ms
+Avec Decorator : 3.4303 ms
+Surcout        : 101.9213 %
+
+SUPPRESSION
+Sans Decorator : 0.8906 ms
+Avec Decorator : 2.5884 ms
+Surcout        : 190.6355 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.1497 ms
+Avec Decorator : 4.0522 ms
+Surcout        : 252.4616 %
+
+RECHERCHE
+Sans Decorator : 0.3438 ms
+Avec Decorator : 1.8934 ms
+Surcout        : 450.6835 %
+
+MODIFICATION
+Sans Decorator : 0.8167 ms
+Avec Decorator : 2.7618 ms
+Surcout        : 238.1526 %
+
+SUPPRESSION
+Sans Decorator : 0.5367 ms
+Avec Decorator : 2.0196 ms
+Surcout        : 276.3314 %
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 24.9864 ms
+Avec Decorator : 44.9452 ms
+Surcout        : 79.8789 %
+
+RECHERCHE
+Sans Decorator : 11.4018 ms
+Avec Decorator : 25.4881 ms
+Surcout        : 123.5434 %
+
+MODIFICATION
+Sans Decorator : 18.0092 ms
+Avec Decorator : 36.6859 ms
+Surcout        : 103.7058 %
+
+SUPPRESSION
+Sans Decorator : 13.0392 ms
+Avec Decorator : 30.4890 ms
+Surcout        : 133.8256 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 20.0725 ms
+Avec Decorator : 32.6816 ms
+Surcout        : 62.8178 %
+
+RECHERCHE
+Sans Decorator : 4.7411 ms
+Avec Decorator : 18.4313 ms
+Surcout        : 288.7591 %
+
+MODIFICATION
+Sans Decorator : 12.4464 ms
+Avec Decorator : 26.2775 ms
+Surcout        : 111.1258 %
+
+SUPPRESSION
+Sans Decorator : 9.8619 ms
+Avec Decorator : 26.5985 ms
+Surcout        : 169.7104 %
+
+Resultats enregistres dans results/benchmarks.txt
+
+########################################
+       BENCHMARK DU MOTEUR DE STOCKAGE
+########################################
+Date d'execution      : 22/12/2026 00:49:13
+Nombre de repetitions : 5
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.2368 ms
+Recherche       : 0.0561 ms
+Suppression     : 0.0639 ms
+Parcours        : 0.0848 ms
+Recherche range : 0.1601 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.2370 ms
+Recherche       : 0.0464 ms
+Suppression     : 0.0680 ms
+Parcours        : 0.3303 ms
+Recherche range : 1.2046 ms
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 2.2525 ms
+Recherche       : 0.9608 ms
+Suppression     : 1.8334 ms
+Parcours        : 1.5716 ms
+Recherche range : 0.5274 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 2.1153 ms
+Recherche       : 0.2863 ms
+Suppression     : 1.3062 ms
+Parcours        : 6.2167 ms
+Recherche range : 15.1493 ms
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 26.0919 ms
+Recherche       : 12.7091 ms
+Suppression     : 12.1098 ms
+Parcours        : 15.8552 ms
+Recherche range : 9.9072 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 23.9165 ms
+Recherche       : 5.4313 ms
+Suppression     : 9.2621 ms
+Parcours        : 48.8661 ms
+Recherche range : 380.2771 ms
+
+
+Benchmark termine avec succes !
+
+
+########################################
+       BENCHMARK DU DECORATOR
+########################################
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.3412 ms
+Avec Decorator : 0.3787 ms
+Surcout        : 10.9718 %
+
+RECHERCHE
+Sans Decorator : 0.2522 ms
+Avec Decorator : 0.2385 ms
+Surcout        : -5.4243 %
+
+MODIFICATION
+Sans Decorator : 0.2933 ms
+Avec Decorator : 0.7281 ms
+Surcout        : 148.2204 %
+
+SUPPRESSION
+Sans Decorator : 0.1573 ms
+Avec Decorator : 0.3189 ms
+Surcout        : 102.7340 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.1715 ms
+Avec Decorator : 0.4100 ms
+Surcout        : 139.0716 %
 
 RECHERCHE
 Sans Decorator : 0.0528 ms
-Avec Decorator : 0.1450 ms
-Surcout        : 174.4133 %
+Avec Decorator : 0.2239 ms
+Surcout        : 324.4124 %
 
 MODIFICATION
-Sans Decorator : 0.0839 ms
-Avec Decorator : 0.1697 ms
-Surcout        : 102.2646 %
+Sans Decorator : 0.2504 ms
+Avec Decorator : 0.4715 ms
+Surcout        : 88.3297 %
 
 SUPPRESSION
-Sans Decorator : 0.0549 ms
-Avec Decorator : 0.1513 ms
-Surcout        : 175.6195 %
-
-========================================
-DECORATOR : HashStorage
-Nombre de capteurs : 1000
-========================================
-
-INSERTION
-Sans Decorator : 0.2061 ms
-Avec Decorator : 0.2321 ms
-Surcout        : 12.6371 %
-
-RECHERCHE
-Sans Decorator : 0.0720 ms
-Avec Decorator : 0.2356 ms
-Surcout        : 227.1667 %
-
-MODIFICATION
-Sans Decorator : 0.2101 ms
-Avec Decorator : 0.3556 ms
-Surcout        : 69.3040 %
-
-SUPPRESSION
-Sans Decorator : 0.0717 ms
-Avec Decorator : 0.2321 ms
-Surcout        : 223.8002 %
+Sans Decorator : 0.0757 ms
+Avec Decorator : 0.2046 ms
+Surcout        : 170.1347 %
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -143,24 +388,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 1.1529 ms
-Avec Decorator : 2.6126 ms
-Surcout        : 126.6190 %
+Sans Decorator : 3.1538 ms
+Avec Decorator : 4.5530 ms
+Surcout        : 44.3624 %
 
 RECHERCHE
-Sans Decorator : 0.7359 ms
-Avec Decorator : 1.7774 ms
-Surcout        : 141.5208 %
+Sans Decorator : 1.0267 ms
+Avec Decorator : 3.2148 ms
+Surcout        : 213.1178 %
 
 MODIFICATION
-Sans Decorator : 0.9135 ms
-Avec Decorator : 1.8838 ms
-Surcout        : 106.2222 %
+Sans Decorator : 1.5663 ms
+Avec Decorator : 3.4226 ms
+Surcout        : 118.5107 %
 
 SUPPRESSION
-Sans Decorator : 0.6956 ms
-Avec Decorator : 1.5552 ms
-Surcout        : 123.5739 %
+Sans Decorator : 0.9010 ms
+Avec Decorator : 4.9551 ms
+Surcout        : 449.9556 %
 
 ========================================
 DECORATOR : HashStorage
@@ -168,24 +413,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 0.9476 ms
-Avec Decorator : 1.7741 ms
-Surcout        : 87.2167 %
+Sans Decorator : 3.1359 ms
+Avec Decorator : 4.9654 ms
+Surcout        : 58.3419 %
 
 RECHERCHE
-Sans Decorator : 0.2408 ms
-Avec Decorator : 1.2332 ms
-Surcout        : 412.1262 %
+Sans Decorator : 0.7853 ms
+Avec Decorator : 3.3318 ms
+Surcout        : 324.2926 %
 
 MODIFICATION
-Sans Decorator : 1.1784 ms
-Avec Decorator : 1.4623 ms
-Surcout        : 24.0945 %
+Sans Decorator : 2.1951 ms
+Avec Decorator : 6.2993 ms
+Surcout        : 186.9701 %
 
 SUPPRESSION
-Sans Decorator : 0.4903 ms
-Avec Decorator : 1.3786 ms
-Surcout        : 181.1822 %
+Sans Decorator : 0.9447 ms
+Avec Decorator : 2.7700 ms
+Surcout        : 193.2168 %
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -196,24 +441,24 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 14.4027 ms
-Avec Decorator : 31.7996 ms
-Surcout        : 120.7893 %
+Sans Decorator : 19.6353 ms
+Avec Decorator : 48.0891 ms
+Surcout        : 144.9120 %
 
 RECHERCHE
-Sans Decorator : 11.6100 ms
-Avec Decorator : 18.7085 ms
-Surcout        : 61.1408 %
+Sans Decorator : 10.2728 ms
+Avec Decorator : 33.3874 ms
+Surcout        : 225.0080 %
 
 MODIFICATION
-Sans Decorator : 15.2040 ms
-Avec Decorator : 27.5908 ms
-Surcout        : 81.4708 %
+Sans Decorator : 17.5028 ms
+Avec Decorator : 33.8796 ms
+Surcout        : 93.5666 %
 
 SUPPRESSION
-Sans Decorator : 19.1082 ms
-Avec Decorator : 20.7645 ms
-Surcout        : 8.6677 %
+Sans Decorator : 12.0348 ms
+Avec Decorator : 27.9319 ms
+Surcout        : 132.0925 %
 
 ========================================
 DECORATOR : HashStorage
@@ -221,31 +466,31 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 17.0158 ms
-Avec Decorator : 28.2596 ms
-Surcout        : 66.0781 %
+Sans Decorator : 23.3138 ms
+Avec Decorator : 43.5735 ms
+Surcout        : 86.9004 %
 
 RECHERCHE
-Sans Decorator : 4.4792 ms
-Avec Decorator : 16.4412 ms
-Surcout        : 267.0583 %
+Sans Decorator : 4.8337 ms
+Avec Decorator : 21.8659 ms
+Surcout        : 352.3613 %
 
 MODIFICATION
-Sans Decorator : 8.6032 ms
-Avec Decorator : 18.6467 ms
-Surcout        : 116.7409 %
+Sans Decorator : 16.9552 ms
+Avec Decorator : 28.1952 ms
+Surcout        : 66.2917 %
 
 SUPPRESSION
-Sans Decorator : 7.9883 ms
-Avec Decorator : 17.4639 ms
-Surcout        : 118.6177 %
+Sans Decorator : 7.7948 ms
+Avec Decorator : 25.2545 ms
+Surcout        : 223.9911 %
 
 Resultats enregistres dans results/benchmarks.txt
 
 ########################################
        BENCHMARK DU MOTEUR DE STOCKAGE
 ########################################
-Date d'execution      : 22/12/2026 00:24:38
+Date d'execution      : 22/12/2026 00:49:40
 Nombre de repetitions : 5
 
 
@@ -255,21 +500,21 @@ Nombre de repetitions : 5
 Stockage : MapStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 0.1574 ms
-Recherche       : 0.0599 ms
-Suppression     : 0.0680 ms
-Parcours        : 0.1434 ms
-Recherche range : 0.1376 ms
+Insertion       : 0.2559 ms
+Recherche       : 0.0824 ms
+Suppression     : 0.1092 ms
+Parcours        : 0.0867 ms
+Recherche range : 0.2322 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 0.1950 ms
-Recherche       : 0.0223 ms
-Suppression     : 0.0577 ms
-Parcours        : 0.2410 ms
-Recherche range : 0.6268 ms
+Insertion       : 0.6131 ms
+Recherche       : 0.0935 ms
+Suppression     : 0.1353 ms
+Parcours        : 0.8722 ms
+Recherche range : 9.6989 ms
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -278,21 +523,21 @@ Recherche range : 0.6268 ms
 Stockage : MapStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 1.8136 ms
-Recherche       : 0.7083 ms
-Suppression     : 1.0088 ms
-Parcours        : 1.9061 ms
-Recherche range : 0.6545 ms
+Insertion       : 2.3672 ms
+Recherche       : 1.0512 ms
+Suppression     : 1.0039 ms
+Parcours        : 1.5202 ms
+Recherche range : 0.6612 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 1.5693 ms
-Recherche       : 0.2299 ms
-Suppression     : 0.5796 ms
-Parcours        : 3.1400 ms
-Recherche range : 10.0864 ms
+Insertion       : 3.2738 ms
+Recherche       : 0.6651 ms
+Suppression     : 0.8992 ms
+Parcours        : 4.7720 ms
+Recherche range : 14.8941 ms
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -301,21 +546,21 @@ Recherche range : 10.0864 ms
 Stockage : MapStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 23.3465 ms
-Recherche       : 8.9953 ms
-Suppression     : 13.5782 ms
-Parcours        : 15.7564 ms
-Recherche range : 7.3278 ms
+Insertion       : 30.8122 ms
+Recherche       : 11.7392 ms
+Suppression     : 13.5530 ms
+Parcours        : 16.8530 ms
+Recherche range : 11.2483 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 21.3711 ms
-Recherche       : 4.8056 ms
-Suppression     : 11.0154 ms
-Parcours        : 35.6757 ms
-Recherche range : 580.8106 ms
+Insertion       : 23.3914 ms
+Recherche       : 5.6570 ms
+Suppression     : 9.9065 ms
+Parcours        : 40.0695 ms
+Recherche range : 392.9061 ms
 
 
 Benchmark termine avec succes !
@@ -334,24 +579,24 @@ Nombre de capteurs : 1000
 ========================================
 
 INSERTION
-Sans Decorator : 0.1839 ms
-Avec Decorator : 0.3566 ms
-Surcout        : 93.9417 %
+Sans Decorator : 0.1703 ms
+Avec Decorator : 0.4389 ms
+Surcout        : 157.6679 %
 
 RECHERCHE
-Sans Decorator : 0.0802 ms
-Avec Decorator : 0.1984 ms
-Surcout        : 147.5549 %
+Sans Decorator : 0.0514 ms
+Avec Decorator : 0.2008 ms
+Surcout        : 290.3577 %
 
 MODIFICATION
-Sans Decorator : 0.1033 ms
-Avec Decorator : 0.2084 ms
-Surcout        : 101.7231 %
+Sans Decorator : 0.3226 ms
+Avec Decorator : 0.5918 ms
+Surcout        : 83.4418 %
 
 SUPPRESSION
-Sans Decorator : 0.0642 ms
-Avec Decorator : 0.1727 ms
-Surcout        : 169.1493 %
+Sans Decorator : 0.2258 ms
+Avec Decorator : 0.4138 ms
+Surcout        : 83.2772 %
 
 ========================================
 DECORATOR : HashStorage
@@ -359,24 +604,24 @@ Nombre de capteurs : 1000
 ========================================
 
 INSERTION
-Sans Decorator : 0.1461 ms
-Avec Decorator : 0.2531 ms
-Surcout        : 73.2338 %
+Sans Decorator : 0.3366 ms
+Avec Decorator : 0.5498 ms
+Surcout        : 63.3549 %
 
 RECHERCHE
-Sans Decorator : 0.0223 ms
-Avec Decorator : 0.1251 ms
-Surcout        : 461.8149 %
+Sans Decorator : 0.0502 ms
+Avec Decorator : 0.2812 ms
+Surcout        : 459.8566 %
 
 MODIFICATION
-Sans Decorator : 0.0529 ms
-Avec Decorator : 0.1449 ms
-Surcout        : 173.8851 %
+Sans Decorator : 0.2491 ms
+Avec Decorator : 0.4018 ms
+Surcout        : 61.3186 %
 
 SUPPRESSION
-Sans Decorator : 0.0410 ms
-Avec Decorator : 0.1470 ms
-Surcout        : 258.5366 %
+Sans Decorator : 0.0520 ms
+Avec Decorator : 0.2010 ms
+Surcout        : 286.4283 %
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -387,24 +632,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 1.0782 ms
-Avec Decorator : 2.3532 ms
-Surcout        : 118.2530 %
+Sans Decorator : 1.6223 ms
+Avec Decorator : 4.0267 ms
+Surcout        : 148.2118 %
 
 RECHERCHE
-Sans Decorator : 0.7268 ms
-Avec Decorator : 1.5315 ms
-Surcout        : 110.7179 %
+Sans Decorator : 0.9171 ms
+Avec Decorator : 2.5185 ms
+Surcout        : 174.6037 %
 
 MODIFICATION
-Sans Decorator : 1.1438 ms
-Avec Decorator : 1.7559 ms
-Surcout        : 53.5092 %
+Sans Decorator : 1.4496 ms
+Avec Decorator : 3.4242 ms
+Surcout        : 136.2164 %
 
 SUPPRESSION
-Sans Decorator : 0.7013 ms
-Avec Decorator : 1.6339 ms
-Surcout        : 132.9940 %
+Sans Decorator : 1.2830 ms
+Avec Decorator : 2.9307 ms
+Surcout        : 128.4327 %
 
 ========================================
 DECORATOR : HashStorage
@@ -412,24 +657,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 1.0188 ms
-Avec Decorator : 2.0279 ms
-Surcout        : 99.0440 %
+Sans Decorator : 3.9497 ms
+Avec Decorator : 3.4300 ms
+Surcout        : -13.1589 %
 
 RECHERCHE
-Sans Decorator : 0.6166 ms
-Avec Decorator : 2.0776 ms
-Surcout        : 236.9587 %
+Sans Decorator : 0.4969 ms
+Avec Decorator : 2.7501 ms
+Surcout        : 453.4028 %
 
 MODIFICATION
-Sans Decorator : 0.9053 ms
-Avec Decorator : 1.9416 ms
-Surcout        : 114.4681 %
+Sans Decorator : 0.9335 ms
+Avec Decorator : 4.0708 ms
+Surcout        : 336.0937 %
 
 SUPPRESSION
-Sans Decorator : 0.4705 ms
-Avec Decorator : 2.0341 ms
-Surcout        : 332.2991 %
+Sans Decorator : 1.1018 ms
+Avec Decorator : 2.1357 ms
+Surcout        : 93.8444 %
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -440,24 +685,24 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 14.3192 ms
-Avec Decorator : 28.4804 ms
-Surcout        : 98.8966 %
+Sans Decorator : 16.9947 ms
+Avec Decorator : 37.5032 ms
+Surcout        : 120.6760 %
 
 RECHERCHE
-Sans Decorator : 9.2742 ms
-Avec Decorator : 18.8740 ms
-Surcout        : 103.5099 %
+Sans Decorator : 10.7603 ms
+Avec Decorator : 23.4333 ms
+Surcout        : 117.7751 %
 
 MODIFICATION
-Sans Decorator : 14.8917 ms
-Avec Decorator : 23.4641 ms
-Surcout        : 57.5648 %
+Sans Decorator : 17.2437 ms
+Avec Decorator : 28.9542 ms
+Surcout        : 67.9117 %
 
 SUPPRESSION
-Sans Decorator : 10.0812 ms
-Avec Decorator : 21.3671 ms
-Surcout        : 111.9495 %
+Sans Decorator : 9.8372 ms
+Avec Decorator : 27.2856 ms
+Surcout        : 177.3712 %
 
 ========================================
 DECORATOR : HashStorage
@@ -465,31 +710,31 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 18.4476 ms
-Avec Decorator : 29.7313 ms
-Surcout        : 61.1658 %
+Sans Decorator : 16.4074 ms
+Avec Decorator : 34.6878 ms
+Surcout        : 111.4163 %
 
 RECHERCHE
-Sans Decorator : 4.7694 ms
-Avec Decorator : 15.2847 ms
-Surcout        : 220.4765 %
+Sans Decorator : 4.0283 ms
+Avec Decorator : 18.2210 ms
+Surcout        : 352.3298 %
 
 MODIFICATION
-Sans Decorator : 9.5169 ms
-Avec Decorator : 17.3222 ms
-Surcout        : 82.0148 %
+Sans Decorator : 12.2530 ms
+Avec Decorator : 24.1002 ms
+Surcout        : 96.6885 %
 
 SUPPRESSION
-Sans Decorator : 29.2866 ms
-Avec Decorator : 24.3565 ms
-Surcout        : -16.8339 %
+Sans Decorator : 7.4981 ms
+Avec Decorator : 22.0442 ms
+Surcout        : 193.9982 %
 
 Resultats enregistres dans results/benchmarks.txt
 
 ########################################
        BENCHMARK DU MOTEUR DE STOCKAGE
 ########################################
-Date d'execution      : 22/12/2026 00:26:03
+Date d'execution      : 22/12/2026 00:49:58
 Nombre de repetitions : 5
 
 
@@ -499,21 +744,21 @@ Nombre de repetitions : 5
 Stockage : MapStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 1.1090 ms
-Recherche       : 3.3969 ms
-Suppression     : 0.7123 ms
-Parcours        : 0.9308 ms
-Recherche range : 1.1224 ms
+Insertion       : 0.1694 ms
+Recherche       : 0.0677 ms
+Suppression     : 0.1732 ms
+Parcours        : 0.2296 ms
+Recherche range : 0.0863 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 0.5084 ms
-Recherche       : 0.2508 ms
-Suppression     : 0.2304 ms
-Parcours        : 1.8086 ms
-Recherche range : 2.2053 ms
+Insertion       : 0.1489 ms
+Recherche       : 0.0346 ms
+Suppression     : 0.0952 ms
+Parcours        : 0.1533 ms
+Recherche range : 1.0174 ms
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -522,21 +767,21 @@ Recherche range : 2.2053 ms
 Stockage : MapStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 7.7005 ms
-Recherche       : 4.6025 ms
-Suppression     : 4.8878 ms
-Parcours        : 6.1285 ms
-Recherche range : 4.9878 ms
+Insertion       : 2.1783 ms
+Recherche       : 3.2264 ms
+Suppression     : 2.0080 ms
+Parcours        : 2.0208 ms
+Recherche range : 1.2275 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 3.7684 ms
-Recherche       : 2.4092 ms
-Suppression     : 1.7745 ms
-Parcours        : 19.2195 ms
-Recherche range : 23.8981 ms
+Insertion       : 1.5016 ms
+Recherche       : 0.5649 ms
+Suppression     : 0.8263 ms
+Parcours        : 2.9722 ms
+Recherche range : 11.6813 ms
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -545,21 +790,21 @@ Recherche range : 23.8981 ms
 Stockage : MapStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 78.2516 ms
-Recherche       : 58.2564 ms
-Suppression     : 65.7612 ms
-Parcours        : 59.6287 ms
-Recherche range : 48.0779 ms
+Insertion       : 23.8302 ms
+Recherche       : 8.3719 ms
+Suppression     : 12.2079 ms
+Parcours        : 14.6396 ms
+Recherche range : 6.8175 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 46.8984 ms
-Recherche       : 31.0108 ms
-Suppression     : 23.6873 ms
-Parcours        : 224.3353 ms
-Recherche range : 534.9680 ms
+Insertion       : 19.3224 ms
+Recherche       : 4.9389 ms
+Suppression     : 7.6420 ms
+Parcours        : 42.8417 ms
+Recherche range : 417.6446 ms
 
 
 Benchmark termine avec succes !
@@ -578,24 +823,24 @@ Nombre de capteurs : 1000
 ========================================
 
 INSERTION
-Sans Decorator : 0.7426 ms
-Avec Decorator : 0.7506 ms
-Surcout        : 1.0800 %
+Sans Decorator : 0.3697 ms
+Avec Decorator : 0.5278 ms
+Surcout        : 42.7752 %
 
 RECHERCHE
-Sans Decorator : 0.4162 ms
-Avec Decorator : 0.6781 ms
-Surcout        : 62.9439 %
+Sans Decorator : 0.0885 ms
+Avec Decorator : 0.2723 ms
+Surcout        : 207.5898 %
 
 MODIFICATION
-Sans Decorator : 0.7280 ms
-Avec Decorator : 1.0019 ms
-Surcout        : 37.6198 %
+Sans Decorator : 0.4956 ms
+Avec Decorator : 0.3037 ms
+Surcout        : -38.7077 %
 
 SUPPRESSION
-Sans Decorator : 0.5267 ms
-Avec Decorator : 0.5317 ms
-Surcout        : 0.9455 %
+Sans Decorator : 0.0641 ms
+Avec Decorator : 0.3314 ms
+Surcout        : 416.9423 %
 
 ========================================
 DECORATOR : HashStorage
@@ -603,24 +848,24 @@ Nombre de capteurs : 1000
 ========================================
 
 INSERTION
-Sans Decorator : 0.4405 ms
-Avec Decorator : 0.9777 ms
-Surcout        : 121.9513 %
+Sans Decorator : 0.3847 ms
+Avec Decorator : 0.3802 ms
+Surcout        : -1.1543 %
 
 RECHERCHE
-Sans Decorator : 0.3301 ms
-Avec Decorator : 0.5316 ms
-Surcout        : 61.0445 %
+Sans Decorator : 0.0626 ms
+Avec Decorator : 0.2522 ms
+Surcout        : 302.8115 %
 
 MODIFICATION
-Sans Decorator : 0.5676 ms
-Avec Decorator : 0.7558 ms
-Surcout        : 33.1407 %
+Sans Decorator : 0.1464 ms
+Avec Decorator : 0.3843 ms
+Surcout        : 162.4727 %
 
 SUPPRESSION
-Sans Decorator : 0.1902 ms
-Avec Decorator : 0.4949 ms
-Surcout        : 160.2061 %
+Sans Decorator : 0.0574 ms
+Avec Decorator : 0.1896 ms
+Surcout        : 230.2334 %
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -631,24 +876,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 6.7440 ms
-Avec Decorator : 8.6196 ms
-Surcout        : 27.8121 %
+Sans Decorator : 1.7253 ms
+Avec Decorator : 3.9614 ms
+Surcout        : 129.6114 %
 
 RECHERCHE
-Sans Decorator : 5.5535 ms
-Avec Decorator : 6.4868 ms
-Surcout        : 16.8048 %
+Sans Decorator : 0.7428 ms
+Avec Decorator : 3.0442 ms
+Surcout        : 309.8304 %
 
 MODIFICATION
-Sans Decorator : 6.9344 ms
-Avec Decorator : 10.6735 ms
-Surcout        : 53.9216 %
+Sans Decorator : 2.8258 ms
+Avec Decorator : 5.2921 ms
+Surcout        : 87.2786 %
 
 SUPPRESSION
-Sans Decorator : 4.5534 ms
-Avec Decorator : 6.3659 ms
-Surcout        : 39.8050 %
+Sans Decorator : 0.8683 ms
+Avec Decorator : 4.6212 ms
+Surcout        : 432.1879 %
 
 ========================================
 DECORATOR : HashStorage
@@ -656,24 +901,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 4.0884 ms
-Avec Decorator : 5.6998 ms
-Surcout        : 39.4116 %
+Sans Decorator : 1.5967 ms
+Avec Decorator : 4.0550 ms
+Surcout        : 153.9537 %
 
 RECHERCHE
-Sans Decorator : 3.1263 ms
-Avec Decorator : 4.7746 ms
-Surcout        : 52.7243 %
+Sans Decorator : 0.6758 ms
+Avec Decorator : 2.0051 ms
+Surcout        : 196.7090 %
 
 MODIFICATION
-Sans Decorator : 5.9998 ms
-Avec Decorator : 8.6500 ms
-Surcout        : 44.1713 %
+Sans Decorator : 0.9835 ms
+Avec Decorator : 3.3110 ms
+Surcout        : 236.6439 %
 
 SUPPRESSION
-Sans Decorator : 2.2666 ms
-Avec Decorator : 4.8718 ms
-Surcout        : 114.9366 %
+Sans Decorator : 0.8793 ms
+Avec Decorator : 2.4524 ms
+Surcout        : 178.8928 %
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -684,24 +929,24 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 76.1102 ms
-Avec Decorator : 94.8606 ms
-Surcout        : 24.6360 %
+Sans Decorator : 18.2416 ms
+Avec Decorator : 50.9504 ms
+Surcout        : 179.3089 %
 
 RECHERCHE
-Sans Decorator : 61.3190 ms
-Avec Decorator : 68.5666 ms
-Surcout        : 11.8194 %
+Sans Decorator : 11.8448 ms
+Avec Decorator : 28.4957 ms
+Surcout        : 140.5764 %
 
 MODIFICATION
-Sans Decorator : 85.0369 ms
-Avec Decorator : 106.2748 ms
-Surcout        : 24.9749 %
+Sans Decorator : 13.5011 ms
+Avec Decorator : 33.2819 ms
+Surcout        : 146.5118 %
 
 SUPPRESSION
-Sans Decorator : 62.0077 ms
-Avec Decorator : 76.9958 ms
-Surcout        : 24.1714 %
+Sans Decorator : 13.5214 ms
+Avec Decorator : 25.9249 ms
+Surcout        : 91.7325 %
 
 ========================================
 DECORATOR : HashStorage
@@ -709,31 +954,31 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 41.6590 ms
-Avec Decorator : 64.5219 ms
-Surcout        : 54.8809 %
+Sans Decorator : 19.0698 ms
+Avec Decorator : 37.4932 ms
+Surcout        : 96.6102 %
 
 RECHERCHE
-Sans Decorator : 31.4320 ms
-Avec Decorator : 56.6016 ms
-Surcout        : 80.0766 %
+Sans Decorator : 4.0455 ms
+Avec Decorator : 18.8580 ms
+Surcout        : 366.1448 %
 
 MODIFICATION
-Sans Decorator : 60.2109 ms
-Avec Decorator : 72.7146 ms
-Surcout        : 20.7664 %
+Sans Decorator : 14.2382 ms
+Avec Decorator : 23.5311 ms
+Surcout        : 65.2675 %
 
 SUPPRESSION
-Sans Decorator : 21.7036 ms
-Avec Decorator : 36.5468 ms
-Surcout        : 68.3908 %
+Sans Decorator : 7.9892 ms
+Avec Decorator : 22.9589 ms
+Surcout        : 187.3751 %
 
 Resultats enregistres dans results/benchmarks.txt
 
 ########################################
        BENCHMARK DU MOTEUR DE STOCKAGE
 ########################################
-Date d'execution      : 22/12/2026 00:27:34
+Date d'execution      : 22/12/2026 00:50:23
 Nombre de repetitions : 5
 
 
@@ -743,21 +988,21 @@ Nombre de repetitions : 5
 Stockage : MapStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 0.6723 ms
-Recherche       : 0.4093 ms
-Suppression     : 0.6558 ms
-Parcours        : 0.3741 ms
-Recherche range : 0.7836 ms
+Insertion       : 0.3111 ms
+Recherche       : 0.0748 ms
+Suppression     : 0.1848 ms
+Parcours        : 0.1566 ms
+Recherche range : 0.0947 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 1000
 ========================================
-Insertion       : 0.3801 ms
-Recherche       : 0.2379 ms
-Suppression     : 0.2396 ms
-Parcours        : 1.8325 ms
-Recherche range : 2.1238 ms
+Insertion       : 0.2894 ms
+Recherche       : 0.0424 ms
+Suppression     : 0.0522 ms
+Parcours        : 0.6330 ms
+Recherche range : 1.0046 ms
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -766,21 +1011,21 @@ Recherche range : 2.1238 ms
 Stockage : MapStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 6.9025 ms
-Recherche       : 4.2797 ms
-Suppression     : 4.6980 ms
-Parcours        : 5.6671 ms
-Recherche range : 4.6466 ms
+Insertion       : 2.8389 ms
+Recherche       : 1.2890 ms
+Suppression     : 1.5753 ms
+Parcours        : 1.8885 ms
+Recherche range : 0.5503 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 10000
 ========================================
-Insertion       : 3.5132 ms
-Recherche       : 2.3418 ms
-Suppression     : 1.6115 ms
-Parcours        : 17.3364 ms
-Recherche range : 19.8899 ms
+Insertion       : 2.5417 ms
+Recherche       : 0.4988 ms
+Suppression     : 0.6902 ms
+Parcours        : 2.3958 ms
+Recherche range : 9.7299 ms
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -789,21 +1034,21 @@ Recherche range : 19.8899 ms
 Stockage : MapStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 68.4713 ms
-Recherche       : 49.0986 ms
-Suppression     : 53.0473 ms
-Parcours        : 47.6524 ms
-Recherche range : 43.4322 ms
+Insertion       : 19.4677 ms
+Recherche       : 7.9540 ms
+Suppression     : 8.8299 ms
+Parcours        : 15.8274 ms
+Recherche range : 6.0988 ms
 
 ========================================
 Stockage : HashStorage
 Nombre de capteurs : 100000
 ========================================
-Insertion       : 36.4592 ms
-Recherche       : 26.9571 ms
-Suppression     : 20.8240 ms
-Parcours        : 200.3982 ms
-Recherche range : 382.8454 ms
+Insertion       : 15.6055 ms
+Recherche       : 3.6237 ms
+Suppression     : 6.9174 ms
+Parcours        : 31.7370 ms
+Recherche range : 379.6485 ms
 
 
 Benchmark termine avec succes !
@@ -822,24 +1067,24 @@ Nombre de capteurs : 1000
 ========================================
 
 INSERTION
-Sans Decorator : 0.5826 ms
-Avec Decorator : 1.1196 ms
-Surcout        : 92.1896 %
+Sans Decorator : 0.2264 ms
+Avec Decorator : 0.4976 ms
+Surcout        : 119.7403 %
 
 RECHERCHE
-Sans Decorator : 0.5319 ms
-Avec Decorator : 0.5567 ms
-Surcout        : 4.6701 %
+Sans Decorator : 0.0788 ms
+Avec Decorator : 0.1512 ms
+Surcout        : 91.8274 %
 
 MODIFICATION
-Sans Decorator : 0.6154 ms
-Avec Decorator : 0.9610 ms
-Surcout        : 56.1549 %
+Sans Decorator : 0.0939 ms
+Avec Decorator : 0.2282 ms
+Surcout        : 143.0245 %
 
 SUPPRESSION
-Sans Decorator : 0.5598 ms
-Avec Decorator : 0.5403 ms
-Surcout        : -3.4833 %
+Sans Decorator : 0.1137 ms
+Avec Decorator : 0.1607 ms
+Surcout        : 41.3120 %
 
 ========================================
 DECORATOR : HashStorage
@@ -847,24 +1092,24 @@ Nombre de capteurs : 1000
 ========================================
 
 INSERTION
-Sans Decorator : 0.5597 ms
-Avec Decorator : 0.7427 ms
-Surcout        : 32.6913 %
+Sans Decorator : 0.2859 ms
+Avec Decorator : 0.5539 ms
+Surcout        : 93.7666 %
 
 RECHERCHE
-Sans Decorator : 0.2518 ms
-Avec Decorator : 0.4896 ms
-Surcout        : 94.4241 %
+Sans Decorator : 0.0383 ms
+Avec Decorator : 0.1812 ms
+Surcout        : 372.8601 %
 
 MODIFICATION
-Sans Decorator : 0.4661 ms
-Avec Decorator : 0.6453 ms
-Surcout        : 38.4586 %
+Sans Decorator : 0.0619 ms
+Avec Decorator : 0.1601 ms
+Surcout        : 158.4437 %
 
 SUPPRESSION
-Sans Decorator : 0.1741 ms
-Avec Decorator : 0.3149 ms
-Surcout        : 80.8753 %
+Sans Decorator : 0.0415 ms
+Avec Decorator : 0.1636 ms
+Surcout        : 294.0751 %
 
 
 ********** TEST AVEC 10000 CAPTEURS **********
@@ -875,24 +1120,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 6.8328 ms
-Avec Decorator : 23.6323 ms
-Surcout        : 245.8671 %
+Sans Decorator : 1.2839 ms
+Avec Decorator : 2.6860 ms
+Surcout        : 109.2048 %
 
 RECHERCHE
-Sans Decorator : 4.5171 ms
-Avec Decorator : 5.8477 ms
-Surcout        : 29.4573 %
+Sans Decorator : 0.8361 ms
+Avec Decorator : 1.6906 ms
+Surcout        : 102.2055 %
 
 MODIFICATION
-Sans Decorator : 6.7581 ms
-Avec Decorator : 8.2452 ms
-Surcout        : 22.0043 %
+Sans Decorator : 1.4374 ms
+Avec Decorator : 2.6334 ms
+Surcout        : 83.1979 %
 
 SUPPRESSION
-Sans Decorator : 4.4472 ms
-Avec Decorator : 6.1829 ms
-Surcout        : 39.0301 %
+Sans Decorator : 0.8987 ms
+Avec Decorator : 2.3977 ms
+Surcout        : 166.8009 %
 
 ========================================
 DECORATOR : HashStorage
@@ -900,24 +1145,24 @@ Nombre de capteurs : 10000
 ========================================
 
 INSERTION
-Sans Decorator : 3.2115 ms
-Avec Decorator : 5.5466 ms
-Surcout        : 72.7115 %
+Sans Decorator : 1.4834 ms
+Avec Decorator : 2.4409 ms
+Surcout        : 64.5499 %
 
 RECHERCHE
-Sans Decorator : 2.7086 ms
-Avec Decorator : 4.2931 ms
-Surcout        : 58.4996 %
+Sans Decorator : 0.3100 ms
+Avec Decorator : 1.6708 ms
+Surcout        : 438.8918 %
 
 MODIFICATION
-Sans Decorator : 4.6905 ms
-Avec Decorator : 6.7180 ms
-Surcout        : 43.2271 %
+Sans Decorator : 0.7492 ms
+Avec Decorator : 3.0487 ms
+Surcout        : 306.9057 %
 
 SUPPRESSION
-Sans Decorator : 1.9788 ms
-Avec Decorator : 4.0301 ms
-Surcout        : 103.6577 %
+Sans Decorator : 0.5363 ms
+Avec Decorator : 2.4950 ms
+Surcout        : 365.2346 %
 
 
 ********** TEST AVEC 100000 CAPTEURS **********
@@ -928,24 +1173,24 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 69.2891 ms
-Avec Decorator : 86.1571 ms
-Surcout        : 24.3443 %
+Sans Decorator : 12.6576 ms
+Avec Decorator : 29.4684 ms
+Surcout        : 132.8122 %
 
 RECHERCHE
-Sans Decorator : 52.1162 ms
-Avec Decorator : 63.4897 ms
-Surcout        : 21.8233 %
+Sans Decorator : 7.2839 ms
+Avec Decorator : 18.1555 ms
+Surcout        : 149.2551 %
 
 MODIFICATION
-Sans Decorator : 74.6431 ms
-Avec Decorator : 88.8402 ms
-Surcout        : 19.0199 %
+Sans Decorator : 13.9639 ms
+Avec Decorator : 24.2506 ms
+Surcout        : 73.6664 %
 
 SUPPRESSION
-Sans Decorator : 55.3725 ms
-Avec Decorator : 66.7166 ms
-Surcout        : 20.4868 %
+Sans Decorator : 10.6499 ms
+Avec Decorator : 21.8191 ms
+Surcout        : 104.8761 %
 
 ========================================
 DECORATOR : HashStorage
@@ -953,23 +1198,755 @@ Nombre de capteurs : 100000
 ========================================
 
 INSERTION
-Sans Decorator : 35.6927 ms
-Avec Decorator : 56.1587 ms
-Surcout        : 57.3393 %
+Sans Decorator : 19.9219 ms
+Avec Decorator : 41.0219 ms
+Surcout        : 105.9137 %
 
 RECHERCHE
-Sans Decorator : 30.6474 ms
-Avec Decorator : 42.3797 ms
-Surcout        : 38.2816 %
+Sans Decorator : 3.5018 ms
+Avec Decorator : 17.8710 ms
+Surcout        : 410.3311 %
 
 MODIFICATION
-Sans Decorator : 59.6268 ms
-Avec Decorator : 76.1000 ms
-Surcout        : 27.6273 %
+Sans Decorator : 10.6965 ms
+Avec Decorator : 19.6772 ms
+Surcout        : 83.9591 %
 
 SUPPRESSION
-Sans Decorator : 24.5986 ms
-Avec Decorator : 36.7187 ms
-Surcout        : 49.2715 %
+Sans Decorator : 6.9464 ms
+Avec Decorator : 17.6160 ms
+Surcout        : 153.5999 %
+
+Resultats enregistres dans results/benchmarks.txt
+
+########################################
+       BENCHMARK DU MOTEUR DE STOCKAGE
+########################################
+Date d'execution      : 22/12/2026 00:50:47
+Nombre de repetitions : 5
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.2924 ms
+Recherche       : 0.0813 ms
+Suppression     : 0.0544 ms
+Parcours        : 0.0345 ms
+Recherche range : 0.0766 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.3109 ms
+Recherche       : 0.0226 ms
+Suppression     : 0.0481 ms
+Parcours        : 0.1435 ms
+Recherche range : 0.8358 ms
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 1.8373 ms
+Recherche       : 0.9953 ms
+Suppression     : 0.7844 ms
+Parcours        : 1.1748 ms
+Recherche range : 0.3837 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 1.6570 ms
+Recherche       : 0.6323 ms
+Suppression     : 0.4108 ms
+Parcours        : 2.2582 ms
+Recherche range : 9.2163 ms
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 14.6689 ms
+Recherche       : 7.5389 ms
+Suppression     : 9.0525 ms
+Parcours        : 12.6918 ms
+Recherche range : 5.7060 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 18.4712 ms
+Recherche       : 3.7830 ms
+Suppression     : 7.1999 ms
+Parcours        : 30.6250 ms
+Recherche range : 352.9426 ms
+
+
+Benchmark termine avec succes !
+
+
+########################################
+       BENCHMARK DU DECORATOR
+########################################
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.1226 ms
+Avec Decorator : 0.2340 ms
+Surcout        : 90.8972 %
+
+RECHERCHE
+Sans Decorator : 0.0563 ms
+Avec Decorator : 0.2024 ms
+Surcout        : 259.4671 %
+
+MODIFICATION
+Sans Decorator : 0.2109 ms
+Avec Decorator : 0.1916 ms
+Surcout        : -9.1607 %
+
+SUPPRESSION
+Sans Decorator : 0.0680 ms
+Avec Decorator : 0.1685 ms
+Surcout        : 147.8670 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.2170 ms
+Avec Decorator : 0.4011 ms
+Surcout        : 84.8465 %
+
+RECHERCHE
+Sans Decorator : 0.0696 ms
+Avec Decorator : 0.2431 ms
+Surcout        : 249.2529 %
+
+MODIFICATION
+Sans Decorator : 0.1927 ms
+Avec Decorator : 0.2967 ms
+Surcout        : 53.9483 %
+
+SUPPRESSION
+Sans Decorator : 0.1374 ms
+Avec Decorator : 0.1631 ms
+Surcout        : 18.7072 %
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.2534 ms
+Avec Decorator : 2.8322 ms
+Surcout        : 125.9526 %
+
+RECHERCHE
+Sans Decorator : 0.7221 ms
+Avec Decorator : 2.0677 ms
+Surcout        : 186.3505 %
+
+MODIFICATION
+Sans Decorator : 1.2707 ms
+Avec Decorator : 2.8491 ms
+Surcout        : 124.2236 %
+
+SUPPRESSION
+Sans Decorator : 1.6393 ms
+Avec Decorator : 3.1188 ms
+Surcout        : 90.2497 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.6077 ms
+Avec Decorator : 3.9873 ms
+Surcout        : 148.0152 %
+
+RECHERCHE
+Sans Decorator : 0.5454 ms
+Avec Decorator : 2.1861 ms
+Surcout        : 300.8361 %
+
+MODIFICATION
+Sans Decorator : 1.4799 ms
+Avec Decorator : 2.1380 ms
+Surcout        : 44.4685 %
+
+SUPPRESSION
+Sans Decorator : 0.7592 ms
+Avec Decorator : 1.8673 ms
+Surcout        : 145.9615 %
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 12.5013 ms
+Avec Decorator : 32.6632 ms
+Surcout        : 161.2794 %
+
+RECHERCHE
+Sans Decorator : 7.2618 ms
+Avec Decorator : 21.7558 ms
+Surcout        : 199.5940 %
+
+MODIFICATION
+Sans Decorator : 12.5034 ms
+Avec Decorator : 24.9004 ms
+Surcout        : 99.1494 %
+
+SUPPRESSION
+Sans Decorator : 9.0924 ms
+Avec Decorator : 23.3770 ms
+Surcout        : 157.1055 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 23.3044 ms
+Avec Decorator : 34.3532 ms
+Surcout        : 47.4105 %
+
+RECHERCHE
+Sans Decorator : 5.3506 ms
+Avec Decorator : 15.9007 ms
+Surcout        : 197.1786 %
+
+MODIFICATION
+Sans Decorator : 15.1513 ms
+Avec Decorator : 24.6238 ms
+Surcout        : 62.5190 %
+
+SUPPRESSION
+Sans Decorator : 7.3260 ms
+Avec Decorator : 19.8610 ms
+Surcout        : 171.1037 %
+
+Resultats enregistres dans results/benchmarks.txt
+
+########################################
+       BENCHMARK DU MOTEUR DE STOCKAGE
+########################################
+Date d'execution      : 22/12/2026 00:52:27
+Nombre de repetitions : 5
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.1416 ms
+Recherche       : 0.0501 ms
+Suppression     : 0.0538 ms
+Parcours        : 0.0368 ms
+Recherche range : 0.0871 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.1600 ms
+Recherche       : 0.0269 ms
+Suppression     : 0.0670 ms
+Parcours        : 0.1731 ms
+Recherche range : 0.6629 ms
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 1.5203 ms
+Recherche       : 0.9173 ms
+Suppression     : 0.5565 ms
+Parcours        : 1.0789 ms
+Recherche range : 0.3943 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 1.2540 ms
+Recherche       : 0.4739 ms
+Suppression     : 0.5038 ms
+Parcours        : 2.1685 ms
+Recherche range : 9.7178 ms
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 13.8873 ms
+Recherche       : 10.4782 ms
+Suppression     : 9.8955 ms
+Parcours        : 16.3692 ms
+Recherche range : 6.9507 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 20.2045 ms
+Recherche       : 3.9831 ms
+Suppression     : 8.2124 ms
+Parcours        : 33.7501 ms
+Recherche range : 447.8062 ms
+
+
+Benchmark termine avec succes !
+
+
+########################################
+       BENCHMARK DU DECORATOR
+########################################
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.1987 ms
+Avec Decorator : 0.2620 ms
+Surcout        : 31.8603 %
+
+RECHERCHE
+Sans Decorator : 0.0826 ms
+Avec Decorator : 0.1669 ms
+Surcout        : 102.0087 %
+
+MODIFICATION
+Sans Decorator : 0.2655 ms
+Avec Decorator : 0.1870 ms
+Surcout        : -29.5638 %
+
+SUPPRESSION
+Sans Decorator : 0.1244 ms
+Avec Decorator : 0.1617 ms
+Surcout        : 29.9791 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.2184 ms
+Avec Decorator : 0.5131 ms
+Surcout        : 134.9698 %
+
+RECHERCHE
+Sans Decorator : 0.0568 ms
+Avec Decorator : 0.1349 ms
+Surcout        : 137.5000 %
+
+MODIFICATION
+Sans Decorator : 0.0615 ms
+Avec Decorator : 0.1915 ms
+Surcout        : 211.3134 %
+
+SUPPRESSION
+Sans Decorator : 0.0617 ms
+Avec Decorator : 0.2760 ms
+Surcout        : 347.4060 %
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.3479 ms
+Avec Decorator : 2.7252 ms
+Surcout        : 102.1812 %
+
+RECHERCHE
+Sans Decorator : 0.8007 ms
+Avec Decorator : 2.1852 ms
+Surcout        : 172.9198 %
+
+MODIFICATION
+Sans Decorator : 1.5692 ms
+Avec Decorator : 3.0929 ms
+Surcout        : 97.1004 %
+
+SUPPRESSION
+Sans Decorator : 0.8464 ms
+Avec Decorator : 2.5227 ms
+Surcout        : 198.0552 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.1642 ms
+Avec Decorator : 2.7801 ms
+Surcout        : 138.8074 %
+
+RECHERCHE
+Sans Decorator : 0.6772 ms
+Avec Decorator : 1.5100 ms
+Surcout        : 122.9638 %
+
+MODIFICATION
+Sans Decorator : 1.8102 ms
+Avec Decorator : 3.1067 ms
+Surcout        : 71.6279 %
+
+SUPPRESSION
+Sans Decorator : 0.5123 ms
+Avec Decorator : 2.2462 ms
+Surcout        : 338.4672 %
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 13.8657 ms
+Avec Decorator : 28.7430 ms
+Surcout        : 107.2960 %
+
+RECHERCHE
+Sans Decorator : 7.4089 ms
+Avec Decorator : 18.1539 ms
+Surcout        : 145.0267 %
+
+MODIFICATION
+Sans Decorator : 11.9994 ms
+Avec Decorator : 22.9687 ms
+Surcout        : 91.4151 %
+
+SUPPRESSION
+Sans Decorator : 8.5859 ms
+Avec Decorator : 20.6481 ms
+Surcout        : 140.4893 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 13.5450 ms
+Avec Decorator : 28.4146 ms
+Surcout        : 109.7791 %
+
+RECHERCHE
+Sans Decorator : 3.6424 ms
+Avec Decorator : 14.3630 ms
+Surcout        : 294.3311 %
+
+MODIFICATION
+Sans Decorator : 9.1562 ms
+Avec Decorator : 18.0161 ms
+Surcout        : 96.7631 %
+
+SUPPRESSION
+Sans Decorator : 6.7642 ms
+Avec Decorator : 17.4126 ms
+Surcout        : 157.4211 %
+
+Resultats enregistres dans results/benchmarks.txt
+
+########################################
+       BENCHMARK DU MOTEUR DE STOCKAGE
+########################################
+Date d'execution      : 22/12/2026 00:53:02
+Nombre de repetitions : 5
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.1783 ms
+Recherche       : 0.0729 ms
+Suppression     : 0.1432 ms
+Parcours        : 0.0652 ms
+Recherche range : 0.1402 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 1000
+========================================
+Insertion       : 0.2804 ms
+Recherche       : 0.0752 ms
+Suppression     : 0.1067 ms
+Parcours        : 0.4783 ms
+Recherche range : 1.2404 ms
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 1.8861 ms
+Recherche       : 0.8054 ms
+Suppression     : 0.9897 ms
+Parcours        : 1.1171 ms
+Recherche range : 0.3942 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 10000
+========================================
+Insertion       : 1.7272 ms
+Recherche       : 0.3726 ms
+Suppression     : 0.8484 ms
+Parcours        : 3.6794 ms
+Recherche range : 11.1502 ms
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+Stockage : MapStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 17.4408 ms
+Recherche       : 10.1014 ms
+Suppression     : 8.8794 ms
+Parcours        : 14.3697 ms
+Recherche range : 6.5622 ms
+
+========================================
+Stockage : HashStorage
+Nombre de capteurs : 100000
+========================================
+Insertion       : 15.7682 ms
+Recherche       : 4.2693 ms
+Suppression     : 8.7182 ms
+Parcours        : 30.6952 ms
+Recherche range : 405.4764 ms
+
+
+Benchmark termine avec succes !
+
+
+########################################
+       BENCHMARK DU DECORATOR
+########################################
+
+
+********** TEST AVEC 1000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.1621 ms
+Avec Decorator : 0.2917 ms
+Surcout        : 79.9038 %
+
+RECHERCHE
+Sans Decorator : 0.0614 ms
+Avec Decorator : 0.1687 ms
+Surcout        : 174.6337 %
+
+MODIFICATION
+Sans Decorator : 0.1386 ms
+Avec Decorator : 0.4186 ms
+Surcout        : 202.1363 %
+
+SUPPRESSION
+Sans Decorator : 0.0634 ms
+Avec Decorator : 0.1659 ms
+Surcout        : 161.9003 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 1000
+========================================
+
+INSERTION
+Sans Decorator : 0.1450 ms
+Avec Decorator : 0.3090 ms
+Surcout        : 113.1760 %
+
+RECHERCHE
+Sans Decorator : 0.0339 ms
+Avec Decorator : 0.1239 ms
+Surcout        : 265.5844 %
+
+MODIFICATION
+Sans Decorator : 0.0617 ms
+Avec Decorator : 0.1701 ms
+Surcout        : 175.5347 %
+
+SUPPRESSION
+Sans Decorator : 0.0481 ms
+Avec Decorator : 0.2179 ms
+Surcout        : 353.2030 %
+
+
+********** TEST AVEC 10000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.8689 ms
+Avec Decorator : 2.9172 ms
+Surcout        : 56.0912 %
+
+RECHERCHE
+Sans Decorator : 0.9623 ms
+Avec Decorator : 2.0216 ms
+Surcout        : 110.0754 %
+
+MODIFICATION
+Sans Decorator : 1.5249 ms
+Avec Decorator : 3.0749 ms
+Surcout        : 101.6473 %
+
+SUPPRESSION
+Sans Decorator : 0.7781 ms
+Avec Decorator : 2.9004 ms
+Surcout        : 272.7497 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 10000
+========================================
+
+INSERTION
+Sans Decorator : 1.5529 ms
+Avec Decorator : 3.1488 ms
+Surcout        : 102.7612 %
+
+RECHERCHE
+Sans Decorator : 0.3876 ms
+Avec Decorator : 2.1295 ms
+Surcout        : 449.4066 %
+
+MODIFICATION
+Sans Decorator : 1.0848 ms
+Avec Decorator : 2.4325 ms
+Surcout        : 124.2432 %
+
+SUPPRESSION
+Sans Decorator : 0.4951 ms
+Avec Decorator : 2.4737 ms
+Surcout        : 399.6324 %
+
+
+********** TEST AVEC 100000 CAPTEURS **********
+
+========================================
+DECORATOR : MapStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 13.0586 ms
+Avec Decorator : 26.0309 ms
+Surcout        : 99.3394 %
+
+RECHERCHE
+Sans Decorator : 7.5522 ms
+Avec Decorator : 17.9860 ms
+Surcout        : 138.1557 %
+
+MODIFICATION
+Sans Decorator : 12.8406 ms
+Avec Decorator : 22.7737 ms
+Surcout        : 77.3566 %
+
+SUPPRESSION
+Sans Decorator : 8.5821 ms
+Avec Decorator : 21.5179 ms
+Surcout        : 150.7308 %
+
+========================================
+DECORATOR : HashStorage
+Nombre de capteurs : 100000
+========================================
+
+INSERTION
+Sans Decorator : 13.0552 ms
+Avec Decorator : 25.6849 ms
+Surcout        : 96.7403 %
+
+RECHERCHE
+Sans Decorator : 3.6500 ms
+Avec Decorator : 14.2047 ms
+Surcout        : 289.1688 %
+
+MODIFICATION
+Sans Decorator : 8.7814 ms
+Avec Decorator : 19.2659 ms
+Surcout        : 119.3952 %
+
+SUPPRESSION
+Sans Decorator : 6.6786 ms
+Avec Decorator : 17.6670 ms
+Surcout        : 164.5304 %
 
 Resultats enregistres dans results/benchmarks.txt
