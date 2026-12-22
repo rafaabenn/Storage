@@ -6,10 +6,14 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-include_directories(include)
+# Option T09 : compiler avec AddressSanitizer (GCC/Clang sous Linux ou WSL)
+#   cmake -B build-asan -DENABLE_ASAN=ON && cmake --build build-asan
+option(ENABLE_ASAN "Compiler avec AddressSanitizer" OFF)
 
-set(SOURCES
-    src/main.cpp
+# ---------------------------------------------------------------
+# Bibliotheque du moteur (partagee par l'application et les tests)
+# ---------------------------------------------------------------
+add_library(storage_engine STATIC
     src/Sensor.cpp
     src/MapStorage.cpp
     src/HashStorage.cpp
@@ -20,9 +24,38 @@ set(SOURCES
     src/SensorFileManager.cpp
 )
 
-add_executable(SensorStorage ${SOURCES})
+target_include_directories(storage_engine PUBLIC include)
 
-target_compile_options(SensorStorage PRIVATE
-    -Wall
-    -Wextra
-)
+if (MSVC)
+    target_compile_options(storage_engine PUBLIC /W4)
+else()
+    target_compile_options(storage_engine PUBLIC -Wall -Wextra)
+endif()
+
+if (ENABLE_ASAN)
+    target_compile_options(storage_engine PUBLIC -fsanitize=address -fno-omit-frame-pointer -g)
+    target_link_options(storage_engine PUBLIC -fsanitize=address)
+endif()
+
+# ---------------------------------------------------------------
+# Application console
+# ---------------------------------------------------------------
+add_executable(SensorStorage src/main.cpp)
+target_link_libraries(SensorStorage PRIVATE storage_engine)
+
+# ---------------------------------------------------------------
+# Tests (T01..T10) et demonstrations (M03, M04)
+# ---------------------------------------------------------------
+add_executable(tests tests/tests.cpp)
+target_link_libraries(tests PRIVATE storage_engine)
+
+add_executable(iterator_demo tests/iterator_demo.cpp)
+target_link_libraries(iterator_demo PRIVATE storage_engine)
+
+add_executable(memory_demo tests/memory_demo.cpp)
+target_link_libraries(memory_demo PRIVATE storage_engine)
+
+enable_testing()
+add_test(NAME tests_fonctionnels COMMAND tests)
+add_test(NAME demo_iterateurs COMMAND iterator_demo)
+add_test(NAME demo_memoire COMMAND memory_demo)
